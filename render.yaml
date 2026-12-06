@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: cf-daily
+    runtime: node
+    plan: free
+    buildCommand: npm run render-build
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 22.14.0
+      - key: NODE_ENV
+        value: production
+      - key: CORS_ORIGIN
+        value: "*"
+      - key: DB_PATH
+        value: ./server/data/cf_daily.sqlite
+      - key: BACKUP_DIR
+        value: ./server/backups
+    # Uncomment below when using a paid Render plan with a Persistent Disk:
+    # disk:
+    #   name: cf-daily-data
+    #   mountPath: /var/data
+    #   sizeGB: 1

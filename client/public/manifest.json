@@ -1,0 +1,16 @@
+{
+  "name": "CF Daily",
+  "short_name": "CF Daily",
+  "description": "Consistent competitive programming tracker for Codeforces",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b1120",
+  "theme_color": "#0ea5e9",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
