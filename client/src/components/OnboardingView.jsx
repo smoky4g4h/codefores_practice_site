@@ -119,7 +119,7 @@ export default function OnboardingView({ savedUsers = [], onComplete, onCancel }
   const rankStyle = verifiedUser ? getRankStyle(verifiedUser.rating ?? verifiedUser.rank) : null;
 
   return (
-    <div className="min-h-screen bg-[#0b1120] px-4 py-10 sm:py-14">
+    <div className="min-h-screen px-4 py-10 sm:py-14">
       <div className="mx-auto max-w-2xl space-y-6">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
@@ -127,8 +127,8 @@ export default function OnboardingView({ savedUsers = [], onComplete, onCancel }
               <Code2 className="h-6 w-6" />
             </div>
             <div>
-              <h1 className="text-2xl font-bold tracking-tight text-white">CF Daily</h1>
-              <p className="text-xs text-slate-400">
+              <h1 className="font-display text-2xl font-bold tracking-tight text-ink">CF Daily</h1>
+              <p className="text-xs text-ink-3">
                 Daily Codeforces practice tailored to your exact rating window
               </p>
             </div>
@@ -137,7 +137,7 @@ export default function OnboardingView({ savedUsers = [], onComplete, onCancel }
             <button
               type="button"
               onClick={onCancel}
-              className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-300 hover:text-white"
+              className="rounded-lg border border-line-2 bg-panel-2 px-3 py-1.5 text-xs font-medium text-ink-2 hover:text-ink"
             >
               Back to Dashboard
             </button>
@@ -145,8 +145,8 @@ export default function OnboardingView({ savedUsers = [], onComplete, onCancel }
         </div>
 
         {savedUsers.length > 0 && (
-          <div className="rounded-xl border border-slate-800 bg-[#111a2e] p-4">
-            <p className="mb-2.5 text-xs font-medium text-slate-400">Saved Accounts (Quick Switch)</p>
+          <div className="rounded-xl border border-line bg-panel p-4">
+            <p className="mb-2.5 text-xs font-medium text-ink-3">Saved Accounts (Quick Switch)</p>
             <div className="flex flex-wrap gap-2">
               {savedUsers.map((u) => {
                 const rs = getRankStyle(u.rating ?? u.rank);
@@ -156,12 +156,12 @@ export default function OnboardingView({ savedUsers = [], onComplete, onCancel }
                     type="button"
                     disabled={submitting}
                     onClick={() => handleQuickSwitch(u.handle)}
-                    className="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-900/80 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-sky-500"
+                    className="inline-flex items-center gap-2 rounded-lg border border-line-2 bg-panel-2/80 px-3 py-1.5 text-xs font-medium text-ink transition hover:border-sky-500"
                   >
                     <UserCheck className="h-3.5 w-3.5 text-sky-400" />
                     <span style={{ color: rs.color }}>{u.handle}</span>
                     {typeof u.rating === 'number' && (
-                      <span className="text-slate-400">({u.rating})</span>
+                      <span className="text-ink-3">({u.rating})</span>
                     )}
                   </button>
                 );
@@ -172,11 +172,11 @@ export default function OnboardingView({ savedUsers = [], onComplete, onCancel }
 
         <form
           onSubmit={handleSubmit}
-          className="space-y-5 rounded-2xl border border-slate-800 bg-[#111a2e] p-5 sm:p-7 shadow-xl"
+          className="space-y-5 rounded-2xl border border-line bg-panel p-5 sm:p-7 shadow-xl"
         >
           {/* Step 1: Handle */}
           <div className="space-y-3">
-            <label className="block text-sm font-semibold text-slate-100">
+            <label className="block text-sm font-semibold text-ink">
               Codeforces Handle
             </label>
             <div className="flex gap-2">
@@ -188,13 +188,13 @@ export default function OnboardingView({ savedUsers = [], onComplete, onCancel }
                   setValidateError('');
                 }}
                 placeholder="e.g. tourist, Benq, or your handle"
-                className="flex-1 rounded-lg border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-sky-500 focus:outline-none"
+                className="flex-1 rounded-lg border border-line-2 bg-panel-2 px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-4 focus:border-sky-500 focus:outline-none"
               />
               <button
                 type="button"
                 onClick={() => handleValidate()}
                 disabled={validating || !handleInput.trim()}
-                className="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-800 px-4 py-2.5 text-xs font-semibold text-slate-100 transition hover:bg-slate-700 disabled:opacity-50"
+                className="inline-flex items-center gap-2 rounded-lg border border-line-2 bg-panel-hover px-4 py-2.5 text-xs font-semibold text-ink transition hover:bg-line-2 disabled:opacity-50"
               >
                 {validating ? (
                   <Loader2 className="h-4 w-4 animate-spin text-sky-400" />
@@ -210,13 +210,13 @@ export default function OnboardingView({ savedUsers = [], onComplete, onCancel }
             )}
 
             {verifiedUser && rankStyle && (
-              <div className="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-900/80 p-3">
+              <div className="flex items-center justify-between rounded-xl border border-line bg-panel-2/80 p-3">
                 <div className="flex items-center gap-3">
                   {verifiedUser.avatar && (
                     <img
                       src={verifiedUser.avatar}
                       alt={verifiedUser.handle}
-                      className="h-10 w-10 rounded-lg border border-slate-700 object-cover"
+                      className="h-10 w-10 rounded-lg border border-line-2 object-cover"
                     />
                   )}
                   <div>
@@ -230,13 +230,13 @@ export default function OnboardingView({ savedUsers = [], onComplete, onCancel }
                         {formatCfRank(verifiedUser.rank)}
                       </span>
                     </div>
-                    <p className="text-xs text-slate-400">
+                    <p className="text-xs text-ink-3">
                       Rating:{' '}
-                      <strong className="text-slate-200">
+                      <strong className="text-ink">
                         {verifiedUser.rating ?? 'Unrated'}
                       </strong>{' '}
                       · Max:{' '}
-                      <strong className="text-slate-200">
+                      <strong className="text-ink">
                         {verifiedUser.maxRating ?? '—'}
                       </strong>
                     </p>
@@ -258,25 +258,25 @@ export default function OnboardingView({ savedUsers = [], onComplete, onCancel }
           />
 
           {/* Step 3: Practice Preferences */}
-          <div className="rounded-xl border border-slate-800 bg-[#0f172a]">
+          <div className="rounded-xl border border-line bg-panel-2">
             <button
               type="button"
               onClick={() => setShowAdvanced((s) => !s)}
-              className="flex w-full items-center justify-between px-4 py-3 text-left text-xs font-semibold text-slate-200"
+              className="flex w-full items-center justify-between px-4 py-3 text-left text-xs font-semibold text-ink"
             >
               <span>Practice Preferences (Daily count, Tags, Reset time)</span>
               {showAdvanced ? (
-                <ChevronUp className="h-4 w-4 text-slate-400" />
+                <ChevronUp className="h-4 w-4 text-ink-3" />
               ) : (
-                <ChevronDown className="h-4 w-4 text-slate-400" />
+                <ChevronDown className="h-4 w-4 text-ink-3" />
               )}
             </button>
 
             {showAdvanced && (
-              <div className="space-y-4 border-t border-slate-800 p-4">
+              <div className="space-y-4 border-t border-line p-4">
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <label className="block">
-                    <span className="mb-1 block text-xs text-slate-400">
+                    <span className="mb-1 block text-xs text-ink-3">
                       Daily Problems (1–8)
                     </span>
                     <input
@@ -287,25 +287,25 @@ export default function OnboardingView({ savedUsers = [], onComplete, onCancel }
                       onChange={(e) =>
                         setDailyCount(Math.max(1, Math.min(8, Number(e.target.value) || 4)))
                       }
-                      className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white focus:border-sky-500 focus:outline-none"
+                      className="w-full rounded-lg border border-line-2 bg-panel-2 px-3 py-2 text-sm text-ink focus:border-sky-500 focus:outline-none"
                     />
                   </label>
                   <label className="block">
-                    <span className="mb-1 block text-xs text-slate-400">
+                    <span className="mb-1 block text-xs text-ink-3">
                       Day Reset Time (Local)
                     </span>
                     <input
                       type="time"
                       value={resetTime}
                       onChange={(e) => setResetTime(e.target.value || '00:00')}
-                      className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white focus:border-sky-500 focus:outline-none"
+                      className="w-full rounded-lg border border-line-2 bg-panel-2 px-3 py-2 text-sm text-ink focus:border-sky-500 focus:outline-none"
                     />
                   </label>
                 </div>
 
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <label className="block">
-                    <span className="mb-1 block text-xs text-slate-400">
+                    <span className="mb-1 block text-xs text-ink-3">
                       Weekday Count (optional)
                     </span>
                     <input
@@ -315,11 +315,11 @@ export default function OnboardingView({ savedUsers = [], onComplete, onCancel }
                       placeholder="Same as daily"
                       value={weekdayCount}
                       onChange={(e) => setWeekdayCount(e.target.value)}
-                      className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white placeholder:text-slate-600 focus:border-sky-500 focus:outline-none"
+                      className="w-full rounded-lg border border-line-2 bg-panel-2 px-3 py-2 text-sm text-ink placeholder:text-ink-4 focus:border-sky-500 focus:outline-none"
                     />
                   </label>
                   <label className="block">
-                    <span className="mb-1 block text-xs text-slate-400">
+                    <span className="mb-1 block text-xs text-ink-3">
                       Weekend Count (optional)
                     </span>
                     <input
@@ -329,7 +329,7 @@ export default function OnboardingView({ savedUsers = [], onComplete, onCancel }
                       placeholder="Same as daily"
                       value={weekendCount}
                       onChange={(e) => setWeekendCount(e.target.value)}
-                      className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white placeholder:text-slate-600 focus:border-sky-500 focus:outline-none"
+                      className="w-full rounded-lg border border-line-2 bg-panel-2 px-3 py-2 text-sm text-ink placeholder:text-ink-4 focus:border-sky-500 focus:outline-none"
                     />
                   </label>
                 </div>
@@ -362,7 +362,7 @@ export default function OnboardingView({ savedUsers = [], onComplete, onCancel }
           <button
             type="submit"
             disabled={submitting || !handleInput.trim()}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-sky-500 px-4 py-3 text-sm font-semibold text-slate-950 transition hover:bg-sky-400 disabled:cursor-not-allowed disabled:opacity-50"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-sky-500 px-4 py-3 text-sm font-semibold text-white transition hover:bg-sky-400 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {submitting ? (
               <>

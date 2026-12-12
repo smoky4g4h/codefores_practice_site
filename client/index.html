@@ -3,12 +3,36 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#2563eb" />
+    <meta name="theme-color" content="#7c5cff" />
+    <meta name="description" content="CF Daily — daily Codeforces practice, tailored to your exact rating window." />
     <link rel="manifest" href="/manifest.json" />
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
     <title>CF Daily — Codeforces Consistency Tracker</title>
+
+    <!-- Fonts: Inter (UI) + Space Grotesk (display numerals & headings) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Apply saved theme before first paint to avoid a flash of the wrong theme -->
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("cf-daily-theme");
+          var theme = t === "light" || t === "dark" ? t : "light";
+          var root = document.documentElement;
+          root.classList.toggle("light", theme === "light");
+          root.classList.toggle("dark", theme === "dark");
+        } catch (e) {
+          document.documentElement.classList.add("light");
+        }
+      })();
+    </script>
   </head>
-  <body class="bg-[#f4f6f9] text-slate-900 antialiased selection:bg-blue-500/20">
+  <body class="antialiased">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

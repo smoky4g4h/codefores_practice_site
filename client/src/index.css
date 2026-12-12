@@ -1,156 +1,257 @@
 @import "tailwindcss";
 
+/* =============================================================================
+   NEW design tokens (registered in @theme so utilities generate:
+   bg-panel, border-line, text-ink, font-display, bg-accent, …).
+   Dark values are the defaults; `.light` overrides below.
+   ============================================================================= */
+@theme {
+  /* Surfaces — deep space navy */
+  --color-bg: #0a0e1e;
+  --color-panel: #111a36;
+  --color-panel-2: #0c1329;
+  --color-panel-hover: #1b2550;
+
+  /* Lines */
+  --color-line: #232d55;
+  --color-line-2: #38446f;
+
+  /* Text hierarchy */
+  --color-ink: #eef1fd;
+  --color-ink-2: #c5cdf2;
+  --color-ink-3: #949fc9;
+  --color-ink-4: #66709a;
+
+  /* Brand — iris */
+  --color-accent: #7c5cff;
+  --color-accent-soft: #6847f0;
+
+  /* Typography */
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* =============================================================================
+   OVERRIDES of built-in Tailwind colors.
+   Placed in unlayered :root / .light so they ALWAYS win over Tailwind's
+   `@layer theme` defaults (reliably swapping sky→iris, plus tuned status
+   hues that read better on each surface).
+   ============================================================================= */
+:root {
+  /* Brand — replace default sky with iris */
+  --color-sky-100: #e8e3ff;
+  --color-sky-200: #d3c8ff;
+  --color-sky-300: #b7a3ff;
+  --color-sky-400: #9b7bff;
+  --color-sky-500: #7c5cff;
+  --color-sky-600: #6847f0;
+
+  /* Aqua (gems) */
+  --color-cyan-200: #8be4f6;
+  --color-cyan-300: #4fd4f0;
+  --color-cyan-400: #22c3e6;
+  --color-cyan-500: #0ba5c8;
+
+  /* Success */
+  --color-emerald-100: #cffdec;
+  --color-emerald-200: #95ecbe;
+  --color-emerald-300: #55e0a2;
+  --color-emerald-400: #21c983;
+  --color-emerald-500: #0ea36a;
+  --color-emerald-950: #04170f;
+
+  /* XP / warnings */
+  --color-amber-100: #fff1cf;
+  --color-amber-200: #ffdf9d;
+  --color-amber-300: #ffcf66;
+  --color-amber-400: #ffb326;
+  --color-amber-500: #f59300;
+
+  /* Danger */
+  --color-rose-100: #ffdbe4;
+  --color-rose-200: #ffb3c4;
+  --color-rose-300: #ff8ba6;
+  --color-rose-400: #f95d82;
+  --color-rose-500: #e62958;
+  --color-rose-800: #9c2143;
+  --color-rose-950: #2a0a14;
+
+  /* Teal */
+  --color-teal-300: #5fe8d2;
+  --color-teal-400: #2dd4bf;
+  --color-teal-500: #14b8a6;
+
+  /* Rank-tier accents (CF tier lines + badges) */
+  --color-green-400: #22c55e;
+  --color-red-400: #f87171;
+  --color-red-500: #ef4444;
+  --color-blue-400: #60a5fa;
+  --color-blue-500: #3b82f6;
+  --color-orange-400: #fb923c;
+  --color-orange-500: #f97316;
+  --color-purple-400: #c084fc;
+  --color-purple-500: #a855f7;
+}
+
+/* Light theme — cool paper + deeper, print-ready hues */
+.light {
+  --color-bg: #f4f5fb;
+  --color-panel: #ffffff;
+  --color-panel-2: #edeff8;
+  --color-panel-hover: #e4e8f5;
+
+  --color-line: #e2e5f2;
+  --color-line-2: #c7cde2;
+
+  --color-ink: #141a30;
+  --color-ink-2: #3a4260;
+  --color-ink-3: #6b7394;
+  --color-ink-4: #99a0ba;
+
+  --color-accent: #5b3df0;
+  --color-accent-soft: #4730d6;
+
+  /* Brand */
+  --color-sky-100: #5036d6;
+  --color-sky-200: #6d57e8;
+  --color-sky-300: #8f74ef;
+  --color-sky-400: #4a2ee0;
+  --color-sky-500: #5b3df0;
+  --color-sky-600: #4528c8;
+
+  --color-cyan-200: #177e99;
+  --color-cyan-300: #0f6e8a;
+  --color-cyan-400: #0f6e8a;
+  --color-cyan-500: #0c5f78;
+
+  --color-emerald-100: #166b40;
+  --color-emerald-200: #1c7a4d;
+  --color-emerald-300: #168a4f;
+  --color-emerald-400: #0f8a4f;
+  --color-emerald-500: #0a8a52;
+  --color-emerald-950: #d7f4e3;
+
+  --color-amber-100: #8a5a06;
+  --color-amber-200: #96650a;
+  --color-amber-300: #a5710f;
+  --color-amber-400: #8f5e08;
+  --color-amber-500: #f59300;
+
+  --color-rose-100: #8d2545;
+  --color-rose-200: #9d3b58;
+  --color-rose-300: #a82349;
+  --color-rose-400: #8f1335;
+  --color-rose-500: #9f1239;
+  --color-rose-800: #75102a;
+  --color-rose-950: #fce4ea;
+
+  --color-teal-300: #0f766e;
+  --color-teal-400: #0d9488;
+  --color-teal-500: #0f9e8f;
+
+  --color-green-400: #15803d;
+  --color-red-400: #dc2626;
+  --color-red-500: #dc2626;
+  --color-blue-400: #2563eb;
+  --color-blue-500: #2563eb;
+  --color-orange-400: #c2410c;
+  --color-orange-500: #ea580c;
+  --color-purple-400: #7e22ce;
+  --color-purple-500: #9333ea;
+}
+
+/* ---------------------------------------------------------------------------
+ * Base
+ * ------------------------------------------------------------------------- */
 @layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
   body {
-    background-color: #0b1120;
-    color: #f1f5f9;
-    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    /* Layered background: a soft brand glow over the base surface so the
+       page reads as designed rather than a flat fill. Theme-aware. */
+    background:
+      radial-gradient(
+        1100px 460px at 50% -8%,
+        color-mix(in srgb, var(--color-accent) 16%, transparent),
+        transparent 62%
+      ),
+      var(--color-bg);
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
 
-  html.light body {
-    background-color: #f4f6f9;
-    color: #111827;
-  }
-}
-
-/* Classic White / Light Mode Theme */
-html.light .bg-\[\#0b1120\],
-html.light .bg-\[\#0b1120\]\/90,
-html.light .bg-\[\#0b1120\]\/95 {
-  background-color: #f4f6f9 !important;
-}
-html.light header.bg-\[\#0b1120\]\/90 {
-  background-color: rgba(255, 255, 255, 0.95) !important;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
-}
-html.light .bg-\[\#111a2e\],
-html.light .bg-\[\#111a2e\]\/95 {
-  background-color: #ffffff !important;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-}
-html.light .bg-\[\#0f172a\],
-html.light .bg-\[\#0f172a\]\/70,
-html.light .bg-slate-900,
-html.light .bg-slate-900\/95,
-html.light .bg-slate-900\/90,
-html.light .bg-slate-900\/80,
-html.light .bg-slate-900\/70,
-html.light .bg-slate-900\/60,
-html.light .bg-slate-900\/40 {
-  background-color: #f8fafc !important;
-}
-html.light .bg-slate-950,
-html.light .bg-slate-950\/95,
-html.light .bg-slate-950\/80 {
-  background-color: #ffffff !important;
-}
-html.light .bg-emerald-950\/15 {
-  background-color: #ecfdf5 !important;
-}
-html.light .bg-emerald-950\/95 {
-  background-color: #ecfdf5 !important;
-  color: #065f46 !important;
-}
-html.light .bg-rose-950\/95,
-html.light .bg-rose-950\/70 {
-  background-color: #fff1f2 !important;
-  color: #9f1239 !important;
-}
-
-/* Classic crisp borders */
-html.light .border-slate-800,
-html.light .border-slate-800\/90,
-html.light .border-slate-800\/80,
-html.light .border-slate-700,
-html.light .border-slate-700\/80 {
-  border-color: #dbe2ea !important;
-}
-html.light .divide-slate-800\/80 > :not(:last-child) {
-  border-color: #e5e7eb !important;
-}
-
-/* Classic readable typography */
-html.light .text-white,
-html.light .text-slate-100,
-html.light .text-slate-200 {
-  color: #111827 !important;
-}
-html.light .text-slate-300 {
-  color: #374151 !important;
-}
-html.light .text-slate-400,
-html.light .text-slate-500 {
-  color: #6b7280 !important;
-}
-html.light .bg-slate-800,
-html.light .bg-slate-800\/75,
-html.light .bg-slate-800\/70 {
-  background-color: #e5e7eb !important;
-}
-
-/* High-contrast accent text on white */
-html.light .text-sky-200,
-html.light .text-sky-300,
-html.light .text-sky-400 {
-  color: #1d4ed8 !important;
-}
-html.light .text-cyan-200,
-html.light .text-cyan-300,
-html.light .text-cyan-400 {
-  color: #0e7490 !important;
-}
-html.light .text-emerald-200,
-html.light .text-emerald-300,
-html.light .text-emerald-400 {
-  color: #047857 !important;
-}
-html.light .text-amber-200,
-html.light .text-amber-300,
-html.light .text-amber-400 {
-  color: #b45309 !important;
-}
-html.light .text-rose-200,
-html.light .text-rose-300,
-html.light .text-rose-400 {
-  color: #be123c !important;
-}
-html.light .text-purple-400 {
-  color: #7e22ce !important;
-}
-
-/* Primary action buttons stay crisp white text on solid blue/emerald */
-html.light .bg-sky-500 {
-  background-color: #2563eb !important;
-  color: #ffffff !important;
-}
-html.light .bg-sky-500:hover {
-  background-color: #1d4ed8 !important;
-}
-html.light .bg-emerald-500.text-slate-950 {
-  color: #ffffff !important;
-}
-
-/* Respect prefers-reduced-motion */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  ::selection {
+    background: color-mix(in srgb, var(--color-accent) 30%, transparent);
   }
 }
 
-/* Print / PDF styles */
-@media print {
-  header, nav, .no-print {
-    display: none !important;
-  }
-  body {
-    background: #ffffff !important;
-    color: #000000 !important;
-  }
+/* Display typeface for headlines & big numbers */
+.font-display {
+  font-family: var(--font-display);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  letter-spacing: -0.02em;
 }
 
-/* Dual-handle range slider */
+/* Soft elevation on cards so panels sit above the page instead of floating
+   as flat boxes. */
+.bg-panel {
+  box-shadow:
+    0 1px 2px color-mix(in srgb, #05070f 55%, transparent),
+    0 10px 30px -18px color-mix(in srgb, #05070f 70%, transparent);
+}
+.light .bg-panel {
+  box-shadow:
+    0 1px 2px rgba(20, 26, 48, 0.05),
+    0 10px 30px -18px rgba(20, 26, 48, 0.1);
+}
+
+/* ---------------------------------------------------------------------------
+ * Focus visibility — crisp, on-brand ring
+ * ------------------------------------------------------------------------- */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------------------------
+ * Slim, theme-aware scrollbars
+ * ------------------------------------------------------------------------- */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--color-line-2) 70%, transparent)
+    transparent;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background-color: color-mix(in srgb, var(--color-line-2) 70%, transparent);
+  border: 3px solid transparent;
+  background-clip: content-box;
+  border-radius: 9999px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background-color: color-mix(in srgb, var(--color-line-2) 95%, transparent);
+}
+
+/* Sticky table column — soften the separator shadow on light surfaces */
+.light .shadow-\[2px_0_6px_rgba\(0\,0\,0\,0\.35\)\] {
+  box-shadow: 2px 0 6px rgba(20, 26, 48, 0.08);
+}
+
+/* ---------------------------------------------------------------------------
+ * Dual-handle range slider
+ * ------------------------------------------------------------------------- */
 .dual-range-input {
   -webkit-appearance: none;
   appearance: none;
@@ -165,16 +266,17 @@ html.light .bg-emerald-500.text-slate-950 {
   height: 18px;
   width: 18px;
   border-radius: 9999px;
-  background: #2563eb;
-  border: 2px solid #ffffff;
-  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.35);
+  background: var(--color-accent);
+  border: 2px solid var(--color-panel);
+  box-shadow: 0 0 0 3px
+    color-mix(in srgb, var(--color-accent) 35%, transparent);
   cursor: pointer;
   transition: transform 0.12s ease, background-color 0.12s ease;
 }
 
 .dual-range-input::-webkit-slider-thumb:hover {
   transform: scale(1.12);
-  background: #1d4ed8;
+  background: var(--color-accent-soft);
 }
 
 .dual-range-input::-moz-range-thumb {
@@ -182,8 +284,34 @@ html.light .bg-emerald-500.text-slate-950 {
   height: 18px;
   width: 18px;
   border-radius: 9999px;
-  background: #2563eb;
-  border: 2px solid #ffffff;
-  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.35);
+  background: var(--color-accent);
+  border: 2px solid var(--color-panel);
+  box-shadow: 0 0 0 3px
+    color-mix(in srgb, var(--color-accent) 35%, transparent);
   cursor: pointer;
+}
+
+/* ---------------------------------------------------------------------------
+ * Motion & print
+ * ------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  header,
+  nav,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
 }

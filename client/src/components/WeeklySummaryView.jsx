@@ -27,7 +27,7 @@ function formatDuration(sec) {
 
 function DeltaBadge({ value, suffix = '' }) {
   if (value === 0 || value === undefined || value === null) {
-    return <span className="text-[11px] text-slate-500">same as last week</span>;
+    return <span className="text-[11px] text-ink-4">same as last week</span>;
   }
   const up = value > 0;
   return (
@@ -67,11 +67,11 @@ export default function WeeklySummaryView() {
 
   if (loading) {
     return (
-      <div className="space-y-4 rounded-2xl border border-slate-800 bg-[#111a2e] p-6">
-        <div className="h-6 w-56 animate-pulse rounded bg-slate-800" />
+      <div className="space-y-4 rounded-2xl border border-line bg-panel p-6">
+        <div className="h-6 w-56 animate-pulse rounded bg-panel-hover" />
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {[1, 2, 3, 4].map((i) => (
-            <div key={i} className="h-24 animate-pulse rounded-xl bg-slate-900/70" />
+            <div key={i} className="h-24 animate-pulse rounded-xl bg-panel-2/70" />
           ))}
         </div>
       </div>
@@ -98,13 +98,13 @@ export default function WeeklySummaryView() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-800 bg-[#111a2e] p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-panel p-5">
         <div>
           <div className="flex items-center gap-2">
             <BarChart3 className="h-5 w-5 text-sky-400" />
-            <h2 className="text-base font-bold text-white">Weekly Summary</h2>
+            <h2 className="font-display text-base font-bold text-ink">Weekly Summary</h2>
           </div>
-          <p className="mt-0.5 text-xs text-slate-400">
+          <p className="mt-0.5 text-xs text-ink-3">
             {current.startDate} to {current.endDate} (last 7 days)
           </p>
         </div>
@@ -112,7 +112,7 @@ export default function WeeklySummaryView() {
         <button
           type="button"
           onClick={() => window.print()}
-          className="no-print inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-200 hover:border-sky-500"
+          className="no-print inline-flex items-center gap-1.5 rounded-lg border border-line-2 bg-panel-2 px-3 py-1.5 text-xs font-medium text-ink hover:border-sky-500"
         >
           <Printer className="h-3.5 w-3.5 text-sky-400" />
           Print / Save PDF
@@ -130,36 +130,36 @@ export default function WeeklySummaryView() {
 
       {/* Stat Cards */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <div className="rounded-2xl border border-slate-800 bg-[#111a2e] p-4">
-          <p className="text-xs text-slate-400">Problems Solved</p>
-          <p className="mt-1 text-2xl font-bold text-white">
+        <div className="rounded-2xl border border-line bg-panel p-4">
+          <p className="text-xs text-ink-3">Problems Solved</p>
+          <p className="mt-1 text-2xl font-bold font-display text-ink">
             {current.problemsSolved}
-            <span className="text-xs font-normal text-slate-400"> / {current.problemsAssigned}</span>
+            <span className="text-xs font-normal text-ink-3"> / {current.problemsAssigned}</span>
           </p>
           <div className="mt-1">
             <DeltaBadge value={deltas.problemsSolved} />
           </div>
         </div>
 
-        <div className="rounded-2xl border border-slate-800 bg-[#111a2e] p-4">
-          <p className="text-xs text-slate-400">Completion Rate</p>
-          <p className="mt-1 text-2xl font-bold text-emerald-300">{current.completionRate}%</p>
+        <div className="rounded-2xl border border-line bg-panel p-4">
+          <p className="text-xs text-ink-3">Completion Rate</p>
+          <p className="mt-1 text-2xl font-bold font-display text-emerald-300">{current.completionRate}%</p>
           <div className="mt-1">
             <DeltaBadge value={deltas.completionRate} suffix="%" />
           </div>
         </div>
 
-        <div className="rounded-2xl border border-slate-800 bg-[#111a2e] p-4">
-          <p className="text-xs text-slate-400">XP Earned</p>
-          <p className="mt-1 text-2xl font-bold text-amber-300">+{current.xpEarned}</p>
+        <div className="rounded-2xl border border-line bg-panel p-4">
+          <p className="text-xs text-ink-3">XP Earned</p>
+          <p className="mt-1 text-2xl font-bold font-display text-amber-300">+{current.xpEarned}</p>
           <div className="mt-1">
             <DeltaBadge value={deltas.xpEarned} />
           </div>
         </div>
 
-        <div className="rounded-2xl border border-slate-800 bg-[#111a2e] p-4">
-          <p className="text-xs text-slate-400">Gems Earned</p>
-          <p className="mt-1 text-2xl font-bold text-cyan-300">+{current.gemsEarned}</p>
+        <div className="rounded-2xl border border-line bg-panel p-4">
+          <p className="text-xs text-ink-3">Gems Earned</p>
+          <p className="mt-1 text-2xl font-bold font-display text-cyan-300">+{current.gemsEarned}</p>
           <div className="mt-1">
             <DeltaBadge value={deltas.gemsEarned} />
           </div>
@@ -168,18 +168,18 @@ export default function WeeklySummaryView() {
 
       {/* Details Grid */}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <div className="space-y-3 rounded-2xl border border-slate-800 bg-[#111a2e] p-5">
-          <div className="flex items-center gap-2 text-xs font-semibold text-slate-200">
+        <div className="space-y-3 rounded-2xl border border-line bg-panel p-5">
+          <div className="flex items-center gap-2 text-xs font-semibold text-ink">
             <Timer className="h-4 w-4 text-sky-400" />
             Performance Highlights
           </div>
           <div className="space-y-2 text-xs">
-            <div className="flex justify-between rounded-lg border border-slate-800 bg-[#0f172a] px-3 py-2">
-              <span className="text-slate-400">Average Solve Time</span>
-              <strong className="text-white">{formatDuration(current.avgSolveTimeSeconds)}</strong>
+            <div className="flex justify-between rounded-lg border border-line bg-panel-2 px-3 py-2">
+              <span className="text-ink-3">Average Solve Time</span>
+              <strong className="text-ink">{formatDuration(current.avgSolveTimeSeconds)}</strong>
             </div>
-            <div className="flex items-center justify-between rounded-lg border border-slate-800 bg-[#0f172a] px-3 py-2">
-              <span className="text-slate-400">Hardest Problem Solved</span>
+            <div className="flex items-center justify-between rounded-lg border border-line bg-panel-2 px-3 py-2">
+              <span className="text-ink-3">Hardest Problem Solved</span>
               {current.hardestProblem ? (
                 <a
                   href={current.hardestProblem.url}
@@ -192,7 +192,7 @@ export default function WeeklySummaryView() {
                   <ExternalLink className="h-3 w-3" />
                 </a>
               ) : (
-                <span className="text-slate-500">—</span>
+                <span className="text-ink-4">—</span>
               )}
             </div>
           </div>
@@ -218,21 +218,21 @@ export default function WeeklySummaryView() {
           )}
         </div>
 
-        <div className="space-y-3 rounded-2xl border border-slate-800 bg-[#111a2e] p-5">
-          <p className="text-xs font-semibold text-slate-200">Tags Practiced This Week</p>
+        <div className="space-y-3 rounded-2xl border border-line bg-panel p-5">
+          <p className="text-xs font-semibold text-ink">Tags Practiced This Week</p>
           {current.tagsPracticed.length > 0 ? (
             <div className="flex flex-wrap gap-1.5">
               {current.tagsPracticed.map((t) => (
                 <span
                   key={t.tag}
-                  className="rounded-lg border border-slate-700 bg-[#0f172a] px-2.5 py-1 text-xs text-slate-200"
+                  className="rounded-lg border border-line-2 bg-panel-2 px-2.5 py-1 text-xs text-ink"
                 >
                   {t.tag} <strong className="text-sky-400">×{t.count}</strong>
                 </span>
               ))}
             </div>
           ) : (
-            <p className="text-xs text-slate-500">No solved problems this week yet.</p>
+            <p className="text-xs text-ink-4">No solved problems this week yet.</p>
           )}
 
           {current.weakestTags.length > 0 && (
@@ -246,7 +246,7 @@ export default function WeeklySummaryView() {
                     key={wt.tag}
                     className="flex items-center justify-between rounded-lg border border-amber-500/20 bg-amber-500/5 px-3 py-1.5 text-xs"
                   >
-                    <span className="text-slate-200">{wt.tag}</span>
+                    <span className="text-ink">{wt.tag}</span>
                     <span className="text-amber-300">
                       {wt.solved}/{wt.assigned} solved ({wt.rate}%)
                     </span>

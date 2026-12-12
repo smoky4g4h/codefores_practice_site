@@ -28,9 +28,9 @@ function CustomTooltip({ active, payload }) {
   const rs = getRankStyle(item.newRating);
 
   return (
-    <div className="max-w-xs rounded-xl border border-slate-700 bg-slate-950/95 p-3 shadow-xl backdrop-blur">
-      <p className="text-xs font-semibold text-slate-100 line-clamp-2">{item.contestName}</p>
-      <p className="mt-1 text-[11px] text-slate-400">{item.dateLabel}</p>
+    <div className="max-w-xs rounded-xl border border-line-2 bg-bg/95 p-3 shadow-xl backdrop-blur">
+      <p className="text-xs font-semibold text-ink line-clamp-2">{item.contestName}</p>
+      <p className="mt-1 text-[11px] text-ink-3">{item.dateLabel}</p>
       <div className="mt-2 flex items-center gap-3 text-xs">
         <span>
           Rating:{' '}
@@ -39,7 +39,7 @@ function CustomTooltip({ active, payload }) {
         <span className={delta >= 0 ? 'font-semibold text-emerald-400' : 'font-semibold text-rose-400'}>
           {deltaStr}
         </span>
-        <span className="text-slate-400">Rank #{item.rank}</span>
+        <span className="text-ink-3">Rank #{item.rank}</span>
       </div>
     </div>
   );
@@ -48,13 +48,13 @@ function CustomTooltip({ active, payload }) {
 export default function RatingChart({ ratingHistory = [], currentRating }) {
   if (!ratingHistory.length) {
     return (
-      <div className="rounded-2xl border border-slate-800 bg-[#111a2e] p-6">
-        <div className="flex items-center gap-2 text-sm font-semibold text-slate-200">
+      <div className="rounded-2xl border border-line bg-panel p-6">
+        <div className="flex items-center gap-2 text-sm font-semibold text-ink">
           <TrendingUp className="h-4 w-4 text-sky-400" />
           Rating History
         </div>
-        <div className="mt-6 flex h-52 items-center justify-center rounded-xl border border-dashed border-slate-800 bg-slate-900/40 text-center">
-          <p className="max-w-sm text-xs text-slate-400">
+        <div className="mt-6 flex h-52 items-center justify-center rounded-xl border border-dashed border-line bg-panel-2/40 text-center">
+          <p className="max-w-sm text-xs text-ink-3">
             No rated contests found for this handle yet. Once you participate in a rated Codeforces round, your rating progression will appear here.
           </p>
         </div>
@@ -87,13 +87,13 @@ export default function RatingChart({ ratingHistory = [], currentRating }) {
   const strokeColor = getRankStyle(currentRating ?? maxVal).color;
 
   return (
-    <div className="rounded-2xl border border-slate-800 bg-[#111a2e] p-5 sm:p-6">
+    <div className="rounded-2xl border border-line bg-panel p-5 sm:p-6">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <TrendingUp className="h-4 w-4 text-sky-400" />
-          <h2 className="text-sm font-semibold text-slate-100">Rating Over Time</h2>
+          <h2 className="text-sm font-semibold text-ink">Rating Over Time</h2>
         </div>
-        <span className="text-xs text-slate-400">
+        <span className="text-xs text-ink-3">
           {data.length} rated {data.length === 1 ? 'contest' : 'contests'}
         </span>
       </div>
@@ -107,18 +107,18 @@ export default function RatingChart({ ratingHistory = [], currentRating }) {
                 <stop offset="95%" stopColor={strokeColor} stopOpacity={0.0} />
               </linearGradient>
             </defs>
-            <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
+            <CartesianGrid strokeDasharray="3 3" stroke="var(--color-line)" />
             <XAxis
               dataKey="shortDate"
-              tick={{ fill: '#94a3b8', fontSize: 11 }}
-              axisLine={{ stroke: '#334155' }}
+              tick={{ fill: 'var(--color-ink-3)', fontSize: 11 }}
+              axisLine={{ stroke: 'var(--color-line-2)' }}
               tickLine={false}
               minTickGap={28}
             />
             <YAxis
               domain={[yMin, yMax]}
-              tick={{ fill: '#94a3b8', fontSize: 11 }}
-              axisLine={{ stroke: '#334155' }}
+              tick={{ fill: 'var(--color-ink-3)', fontSize: 11 }}
+              axisLine={{ stroke: 'var(--color-line-2)' }}
               tickLine={false}
             />
             <Tooltip content={<CustomTooltip />} />
@@ -138,7 +138,7 @@ export default function RatingChart({ ratingHistory = [], currentRating }) {
               strokeWidth={2.2}
               fill="url(#cfRatingGrad)"
               dot={{ r: data.length > 40 ? 0 : 3, fill: strokeColor, strokeWidth: 0 }}
-              activeDot={{ r: 5, stroke: '#0f172a', strokeWidth: 2 }}
+              activeDot={{ r: 5, stroke: 'var(--color-panel-2)', strokeWidth: 2 }}
             />
           </AreaChart>
         </ResponsiveContainer>

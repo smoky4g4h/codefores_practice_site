@@ -50,7 +50,7 @@ const FOCUS_SYNC_MIN_GAP_MS = 2 * 60 * 1000;
 
 function LazyFallback() {
   return (
-    <div className="h-48 animate-pulse rounded-2xl border border-slate-800 bg-[#111a2e]" />
+    <div className="h-48 animate-pulse rounded-2xl border border-line bg-panel" />
   );
 }
 
@@ -413,7 +413,7 @@ export default function DashboardView({
   ];
 
   return (
-    <div className="min-h-screen bg-[#0b1120] pb-20 text-slate-100 sm:pb-8">
+    <div className="min-h-screen pb-20 text-ink sm:pb-8">
       {/* Offline Banner */}
       {!isOnline && (
         <div className="flex items-center justify-center gap-2 bg-amber-500/20 px-4 py-2 text-xs font-medium text-amber-200 border-b border-amber-500/40">
@@ -433,7 +433,7 @@ export default function DashboardView({
                   ? 'border-emerald-400/50 bg-emerald-950/95 text-emerald-100'
                   : t.type === 'error'
                   ? 'border-rose-500/50 bg-rose-950/95 text-rose-100'
-                  : 'border-sky-500/40 bg-slate-900/95 text-slate-100'
+                  : 'border-sky-500/40 bg-panel-2/95 text-ink'
               }`}
             >
               {t.type === 'celebrate' ? (
@@ -461,18 +461,18 @@ export default function DashboardView({
       )}
 
       {/* Top Navbar */}
-      <header className="sticky top-0 z-30 border-b border-slate-800/90 bg-[#0b1120]/90 backdrop-blur">
+      <header className="sticky top-0 z-30 border-b border-line/90 bg-bg/90 backdrop-blur">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <div className="flex items-center gap-4">
             <div className="flex items-center gap-2.5">
               <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-sky-500/30 bg-sky-500/15 text-sky-400">
                 <Code2 className="h-5 w-5" />
               </div>
-              <span className="text-base font-bold tracking-tight text-white">CF Daily</span>
+              <span className="font-display text-base font-bold tracking-tight text-ink">CF Daily</span>
             </div>
 
             {/* Desktop Navigation */}
-            <nav className="hidden items-center rounded-lg border border-slate-800 bg-slate-900/90 p-1 sm:flex">
+            <nav className="hidden items-center rounded-lg border border-line bg-panel-2/90 p-1 sm:flex">
               {navItems.map((item) => {
                 const Icon = item.icon;
                 return (
@@ -482,8 +482,8 @@ export default function DashboardView({
                     onClick={() => switchTab(item.id)}
                     className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium transition ${
                       activeTab === item.id
-                        ? 'bg-sky-500 text-slate-950'
-                        : 'text-slate-300 hover:text-white'
+                        ? 'bg-sky-500 text-white'
+                        : 'text-ink-2 hover:text-ink'
                     }`}
                   >
                     <Icon className="h-3.5 w-3.5" />
@@ -492,7 +492,7 @@ export default function DashboardView({
                       <span
                         className={`rounded-full px-1.5 text-[10px] font-bold ${
                           activeTab === item.id
-                            ? 'bg-slate-950 text-sky-300'
+                            ? 'bg-bg text-sky-300'
                             : 'bg-amber-500/20 text-amber-300'
                         }`}
                       >
@@ -515,7 +515,7 @@ export default function DashboardView({
               >
                 <Gem className="h-3.5 w-3.5 text-cyan-400" />
                 <span>{rewards.gems}</span>
-                <span className="text-slate-500">·</span>
+                <span className="text-ink-4">·</span>
                 <Snowflake className="h-3.5 w-3.5 text-sky-400" />
                 <span>{rewards.freezes}</span>
                 <ShoppingBag className="ml-0.5 h-3.5 w-3.5 text-cyan-300" />
@@ -553,7 +553,7 @@ export default function DashboardView({
               type="button"
               aria-label="Toggle color theme"
               onClick={toggleTheme}
-              className="rounded-lg border border-slate-700 bg-slate-900 p-1.5 text-slate-200 hover:border-slate-600"
+              className="rounded-lg border border-line-2 bg-panel-2 p-1.5 text-ink hover:border-line-2"
             >
               {theme === 'dark' ? <Sun className="h-4 w-4 text-amber-300" /> : <Moon className="h-4 w-4 text-sky-500" />}
             </button>
@@ -562,7 +562,7 @@ export default function DashboardView({
               type="button"
               aria-label="Keyboard shortcuts"
               onClick={() => setShortcutsOpen(true)}
-              className="hidden rounded-lg border border-slate-700 bg-slate-900 p-1.5 text-slate-300 hover:border-slate-600 sm:inline-flex"
+              className="hidden rounded-lg border border-line-2 bg-panel-2 p-1.5 text-ink-2 hover:border-line-2 sm:inline-flex"
             >
               <Keyboard className="h-4 w-4" />
             </button>
@@ -572,7 +572,7 @@ export default function DashboardView({
               aria-label="Sync Profile"
               onClick={handleRefresh}
               disabled={refreshing || !isOnline}
-              className="hidden items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs font-medium text-slate-200 transition hover:border-slate-600 disabled:opacity-50 lg:inline-flex"
+              className="hidden items-center gap-1.5 rounded-lg border border-line-2 bg-panel-2 px-2.5 py-1.5 text-xs font-medium text-ink transition hover:border-line-2 disabled:opacity-50 lg:inline-flex"
             >
               <RefreshCw className={`h-3.5 w-3.5 ${refreshing ? 'animate-spin text-sky-400' : ''}`} />
               Sync Profile
@@ -582,7 +582,7 @@ export default function DashboardView({
               type="button"
               aria-label="Open Settings"
               onClick={() => setSettingsOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs font-medium text-slate-200 transition hover:border-slate-600"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-line-2 bg-panel-2 px-2.5 py-1.5 text-xs font-medium text-ink transition hover:border-line-2"
             >
               <Settings className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">Settings</span>
@@ -616,16 +616,25 @@ export default function DashboardView({
           ) : (
             <>
               {/* Profile + XP Level Banner */}
-              <section className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-800 bg-[#111a2e] p-5">
-                <div className="flex items-center gap-4">
+              <section className="relative flex flex-wrap items-center justify-between gap-4 overflow-hidden rounded-2xl border border-line bg-panel p-5">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -top-24 -right-16 h-56 w-56 rounded-full opacity-50 blur-3xl"
+                  style={{
+                    background:
+                      "radial-gradient(closest-side, var(--color-accent), transparent 72%)",
+                  }}
+                />
+                <div className="relative flex items-center gap-4">
+
                   {user.titlePhoto || user.avatar ? (
                     <img
                       src={user.avatar || user.titlePhoto}
                       alt={user.handle}
-                      className="h-14 w-14 rounded-xl border border-slate-700 object-cover"
+                      className="h-14 w-14 rounded-xl border border-line-2 object-cover"
                     />
                   ) : (
-                    <div className="flex h-14 w-14 items-center justify-center rounded-xl border border-slate-700 bg-slate-900 text-lg font-bold text-slate-400">
+                    <div className="flex h-14 w-14 items-center justify-center rounded-xl border border-line-2 bg-panel-2 text-lg font-bold text-ink-3">
                       {user.handle.slice(0, 2).toUpperCase()}
                     </div>
                   )}
@@ -644,37 +653,37 @@ export default function DashboardView({
                         href={`https://codeforces.com/profile/${encodeURIComponent(user.handle)}`}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1 text-xs text-slate-400 hover:text-sky-400"
+                        className="inline-flex items-center gap-1 text-xs text-ink-3 hover:text-sky-400"
                       >
                         Profile
                         <ExternalLink className="h-3 w-3" />
                       </a>
                     </div>
-                    <p className="mt-1 text-xs text-slate-400">
-                      Daily goal: <strong className="text-slate-200">{settings.dailyCount}</strong>{' '}
+                    <p className="mt-1 text-xs text-ink-3">
+                      Daily goal: <strong className="text-ink">{settings.dailyCount}</strong>{' '}
                       problems · Reset at{' '}
-                      <strong className="text-slate-200">{settings.resetTime}</strong> local
+                      <strong className="text-ink">{settings.resetTime}</strong> local
                     </p>
                   </div>
                 </div>
 
                 {/* XP & Level Bar */}
                 {rewards && (
-                  <div className="w-full rounded-xl border border-slate-800 bg-[#0f172a] p-3 sm:w-72">
+                  <div className="w-full rounded-xl border border-line bg-panel-2 p-3 sm:w-72">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="font-bold text-white">
+                      <span className="font-bold text-ink">
                         Level {rewards.level}{' '}
                         <span style={{ color: rewards.titleColor }}>· {rewards.title}</span>
                       </span>
                       <span className="font-mono text-[11px] text-amber-300">{rewards.xp} XP</span>
                     </div>
-                    <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-slate-800">
+                    <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-panel-hover">
                       <div
                         className="h-full rounded-full bg-gradient-to-r from-sky-500 to-amber-400 transition-all duration-300"
                         style={{ width: `${rewards.progressPct}%` }}
                       />
                     </div>
-                    <div className="mt-1 flex justify-between text-[10px] text-slate-400">
+                    <div className="mt-1 flex justify-between text-[10px] text-ink-3">
                       <span>
                         {rewards.xpIntoLevel} / {rewards.xpForNextLevel} XP to Lv.{rewards.level + 1}
                       </span>
@@ -686,44 +695,44 @@ export default function DashboardView({
 
               {/* Stat Cards */}
               <section className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
-                <div className="rounded-2xl border border-slate-800 bg-[#111a2e] p-4">
-                  <p className="text-xs text-slate-400">Current Rating</p>
-                  <p className="mt-1.5 text-2xl font-bold" style={{ color: rankStyle.color }}>
+                <div className="rounded-2xl border border-line bg-panel p-4">
+                  <p className="text-xs text-ink-3">Current Rating</p>
+                  <p className="mt-1.5 text-2xl font-bold font-display" style={{ color: rankStyle.color }}>
                     {user.rating ?? 'Unrated'}
                   </p>
-                  <p className="mt-1 text-[11px] text-slate-500">{formatCfRank(user.rank)}</p>
+                  <p className="mt-1 text-[11px] text-ink-4">{formatCfRank(user.rank)}</p>
                 </div>
 
-                <div className="rounded-2xl border border-slate-800 bg-[#111a2e] p-4">
+                <div className="rounded-2xl border border-line bg-panel p-4">
                   <div className="flex items-center justify-between">
-                    <p className="text-xs text-slate-400">Max Rating</p>
+                    <p className="text-xs text-ink-3">Max Rating</p>
                     <Trophy className="h-4 w-4 text-amber-400/80" />
                   </div>
-                  <p className="mt-1.5 text-2xl font-bold" style={{ color: maxRankStyle.color }}>
+                  <p className="mt-1.5 text-2xl font-bold font-display" style={{ color: maxRankStyle.color }}>
                     {user.maxRating ?? '—'}
                   </p>
-                  <p className="mt-1 text-[11px] text-slate-500">{formatCfRank(user.maxRank)}</p>
+                  <p className="mt-1 text-[11px] text-ink-4">{formatCfRank(user.maxRank)}</p>
                 </div>
 
-                <div className="rounded-2xl border border-slate-800 bg-[#111a2e] p-4">
+                <div className="rounded-2xl border border-line bg-panel p-4">
                   <div className="flex items-center justify-between">
-                    <p className="text-xs text-slate-400">Active Range</p>
+                    <p className="text-xs text-ink-3">Active Range</p>
                     <Award className="h-4 w-4 text-sky-400/80" />
                   </div>
-                  <p className="mt-1.5 text-2xl font-bold text-white">
+                  <p className="mt-1.5 text-2xl font-bold font-display text-ink">
                     {effectiveRange.minRating}–{effectiveRange.maxRating}
                   </p>
-                  <p className="mt-1 text-[11px] text-slate-500">
+                  <p className="mt-1 text-[11px] text-ink-4">
                     {effectiveRange.effectiveMode === 'auto'
                       ? `Auto (+${settings.offsetMin} to +${settings.offsetMax})`
                       : 'Manual fixed window'}
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-slate-800 bg-[#111a2e] p-4">
-                  <p className="text-xs text-slate-400">Rated Contests</p>
-                  <p className="mt-1.5 text-2xl font-bold text-white">{ratingHistory.length}</p>
-                  <p className="mt-1 text-[11px] text-slate-500">Official Codeforces rounds</p>
+                <div className="rounded-2xl border border-line bg-panel p-4">
+                  <p className="text-xs text-ink-3">Rated Contests</p>
+                  <p className="mt-1.5 text-2xl font-bold font-display text-ink">{ratingHistory.length}</p>
+                  <p className="mt-1 text-[11px] text-ink-4">Official Codeforces rounds</p>
                 </div>
               </section>
 
@@ -750,11 +759,11 @@ export default function DashboardView({
 
               {/* Revisit Queue Preview Card */}
               {revisitQueue.length > 0 && (
-                <section className="rounded-2xl border border-slate-800 bg-[#111a2e] p-5">
+                <section className="rounded-2xl border border-line bg-panel p-5">
                   <div className="mb-3 flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <BookmarkCheck className="h-4 w-4 text-amber-400" />
-                      <h2 className="text-sm font-semibold text-white">
+                      <h2 className="text-sm font-semibold text-ink">
                         Revisit Queue ({revisitPendingCount} pending)
                       </h2>
                     </div>
@@ -773,17 +782,17 @@ export default function DashboardView({
                         href={item.url}
                         target="_blank"
                         rel="noreferrer"
-                        className="flex items-center justify-between rounded-xl border border-slate-800 bg-[#0f172a] px-3.5 py-2.5 text-xs hover:border-slate-700"
+                        className="flex items-center justify-between rounded-xl border border-line bg-panel-2 px-3.5 py-2.5 text-xs hover:border-line-2"
                       >
                         <div className="min-w-0">
-                          <p className="truncate font-semibold text-slate-100">
+                          <p className="truncate font-semibold text-ink">
                             {item.problemCode}: {item.name}
                           </p>
-                          <p className="mt-0.5 text-[11px] text-slate-400">
+                          <p className="mt-0.5 text-[11px] text-ink-3">
                             {item.rating} · {item.reason.replace('_', ' ')}
                           </p>
                         </div>
-                        <ExternalLink className="ml-2 h-3.5 w-3.5 shrink-0 text-slate-500" />
+                        <ExternalLink className="ml-2 h-3.5 w-3.5 shrink-0 text-ink-4" />
                       </a>
                     ))}
                   </div>
@@ -805,7 +814,7 @@ export default function DashboardView({
       </main>
 
       {/* Mobile Bottom Navigation */}
-      <nav className="fixed bottom-0 left-0 right-0 z-30 flex items-center justify-around border-t border-slate-800 bg-[#0b1120]/95 py-2 backdrop-blur sm:hidden">
+      <nav className="fixed bottom-0 left-0 right-0 z-30 flex items-center justify-around border-t border-line bg-bg/95 py-2 backdrop-blur sm:hidden">
         {navItems.map((item) => {
           const Icon = item.icon;
           return (
@@ -814,7 +823,7 @@ export default function DashboardView({
               type="button"
               onClick={() => switchTab(item.id)}
               className={`relative flex flex-col items-center gap-0.5 px-3 py-1 text-[10px] font-medium ${
-                activeTab === item.id ? 'text-sky-400' : 'text-slate-400'
+                activeTab === item.id ? 'text-sky-400' : 'text-ink-3'
               }`}
             >
               <Icon className="h-4 w-4" />

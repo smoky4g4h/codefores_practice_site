@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { CalendarDays, Flame, Snowflake, Target, Trophy } from 'lucide-react';
 
 const CELL_COLORS = {
-  none: 'bg-slate-800/75 hover:ring-slate-500',
+  none: 'bg-panel-hover/75 hover:ring-slate-500',
   missed: 'bg-rose-950/70 border border-rose-800/40 hover:ring-rose-500',
   partial: 'bg-amber-500/70 hover:ring-amber-300',
   frozen: 'bg-sky-500/80 hover:ring-sky-300',
@@ -68,46 +68,46 @@ export default function StreakAndHeatmap({ streakData, onApplyFreeze, onOpenShop
   };
 
   return (
-    <section className="space-y-4 rounded-2xl border border-slate-800 bg-[#111a2e] p-5 sm:p-6">
+    <section className="space-y-4 rounded-2xl border border-line bg-panel p-5 sm:p-6">
       {/* Streak Stat Cards */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
-        <div className="rounded-xl border border-slate-800 bg-[#0f172a] p-4">
+        <div className="rounded-xl border border-line bg-panel-2 p-4">
           <div className="flex items-center justify-between">
-            <span className="text-xs text-slate-400">Current Streak</span>
+            <span className="text-xs text-ink-3">Current Streak</span>
             <Flame className="h-4 w-4 text-orange-400" />
           </div>
-          <p className="mt-1.5 text-2xl font-bold text-white">
+          <p className="mt-1.5 text-2xl font-bold font-display text-ink">
             {streaks.currentStreak}{' '}
-            <span className="text-xs font-normal text-slate-400">
+            <span className="text-xs font-normal text-ink-3">
               {streaks.currentStreak === 1 ? 'day' : 'days'}
             </span>
           </p>
-          <p className="mt-1 text-[11px] text-slate-500">Consecutive complete days</p>
+          <p className="mt-1 text-[11px] text-ink-4">Consecutive complete days</p>
         </div>
 
-        <div className="rounded-xl border border-slate-800 bg-[#0f172a] p-4">
+        <div className="rounded-xl border border-line bg-panel-2 p-4">
           <div className="flex items-center justify-between">
-            <span className="text-xs text-slate-400">Longest Streak</span>
+            <span className="text-xs text-ink-3">Longest Streak</span>
             <Trophy className="h-4 w-4 text-amber-400" />
           </div>
-          <p className="mt-1.5 text-2xl font-bold text-white">
+          <p className="mt-1.5 text-2xl font-bold font-display text-ink">
             {streaks.longestStreak}{' '}
-            <span className="text-xs font-normal text-slate-400">
+            <span className="text-xs font-normal text-ink-3">
               {streaks.longestStreak === 1 ? 'day' : 'days'}
             </span>
           </p>
-          <p className="mt-1 text-[11px] text-slate-500">All-time best run</p>
+          <p className="mt-1 text-[11px] text-ink-4">All-time best run</p>
         </div>
 
-        <div className="rounded-xl border border-slate-800 bg-[#0f172a] p-4">
+        <div className="rounded-xl border border-line bg-panel-2 p-4">
           <div className="flex items-center justify-between">
-            <span className="text-xs text-slate-400">Weekly Goal</span>
+            <span className="text-xs text-ink-3">Weekly Goal</span>
             <Target className="h-4 w-4 text-emerald-400" />
           </div>
-          <p className="mt-1.5 text-2xl font-bold text-white">
+          <p className="mt-1.5 text-2xl font-bold font-display text-ink">
             {streaks.weeklyCompleted}/{streaks.weeklyGoal}
           </p>
-          <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
+          <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-panel-hover">
             <div
               className="h-full rounded-full bg-emerald-500 transition-all duration-300"
               style={{ width: `${weeklyPct}%` }}
@@ -115,14 +115,14 @@ export default function StreakAndHeatmap({ streakData, onApplyFreeze, onOpenShop
           </div>
         </div>
 
-        <div className="rounded-xl border border-slate-800 bg-[#0f172a] p-4">
+        <div className="rounded-xl border border-line bg-panel-2 p-4">
           <div className="flex items-center justify-between">
-            <span className="text-xs text-slate-400">Streak Freezes</span>
+            <span className="text-xs text-ink-3">Streak Freezes</span>
             <Snowflake className="h-4 w-4 text-sky-400" />
           </div>
-          <p className="mt-1.5 text-2xl font-bold text-white">
+          <p className="mt-1.5 text-2xl font-bold font-display text-ink">
             {streaks.freezesLeft}
-            <span className="text-xs font-normal text-slate-400">
+            <span className="text-xs font-normal text-ink-3">
               {' '}/ {streaks.maxFreezes || 3} held
             </span>
           </p>
@@ -151,17 +151,17 @@ export default function StreakAndHeatmap({ streakData, onApplyFreeze, onOpenShop
       </div>
 
       {/* 365-Day Heatmap */}
-      <div className="space-y-3 rounded-xl border border-slate-800 bg-[#0f172a] p-4">
+      <div className="space-y-3 rounded-xl border border-line bg-panel-2 p-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <CalendarDays className="h-4 w-4 text-sky-400" />
-            <h3 className="text-xs font-semibold text-slate-200">
+            <h3 className="text-xs font-semibold text-ink">
               365-Day Consistency Heatmap
             </h3>
           </div>
-          <div className="flex items-center gap-3 text-[11px] text-slate-400">
+          <div className="flex items-center gap-3 text-[11px] text-ink-3">
             <span className="inline-flex items-center gap-1">
-              <span className="h-2.5 w-2.5 rounded-sm bg-slate-800" /> None
+              <span className="h-2.5 w-2.5 rounded-sm bg-panel-hover" /> None
             </span>
             <span className="inline-flex items-center gap-1">
               <span className="h-2.5 w-2.5 rounded-sm bg-amber-500/70" /> Partial
@@ -178,7 +178,7 @@ export default function StreakAndHeatmap({ streakData, onApplyFreeze, onOpenShop
         <div className="overflow-x-auto pb-2">
           <div className="inline-block min-w-max">
             {/* Month labels */}
-            <div className="mb-1.5 flex pl-7 text-[10px] text-slate-400">
+            <div className="mb-1.5 flex pl-7 text-[10px] text-ink-3">
               {weeks.map((_, colIdx) => {
                 const m = monthLabels.find((ml) => ml.colIdx === colIdx);
                 return (
@@ -191,7 +191,7 @@ export default function StreakAndHeatmap({ streakData, onApplyFreeze, onOpenShop
 
             <div className="flex">
               {/* Day of week labels */}
-              <div className="mr-1.5 flex flex-col gap-[3px] text-[10px] text-slate-500">
+              <div className="mr-1.5 flex flex-col gap-[3px] text-[10px] text-ink-4">
                 {DAY_LABELS.map((lbl, idx) => (
                   <div key={idx} className="h-[11px] leading-[11px]">
                     {lbl}
@@ -229,10 +229,10 @@ export default function StreakAndHeatmap({ streakData, onApplyFreeze, onOpenShop
         </div>
 
         {/* Tooltip / Inspector Bar */}
-        <div className="min-h-[28px] rounded-lg border border-slate-800/80 bg-slate-900/70 px-3 py-1.5 text-xs text-slate-300">
+        <div className="min-h-[28px] rounded-lg border border-line/80 bg-panel-2/70 px-3 py-1.5 text-xs text-ink-2">
           {hovered ? (
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-              <strong className="font-mono text-white">{hovered.date}</strong>
+              <strong className="font-mono text-ink">{hovered.date}</strong>
               <span>
                 {hovered.status === 'frozen'
                   ? 'Freeze used'
@@ -247,7 +247,7 @@ export default function StreakAndHeatmap({ streakData, onApplyFreeze, onOpenShop
               )}
             </div>
           ) : (
-            <span className="text-slate-500">
+            <span className="text-ink-4">
               Hover over any day to see problems solved and completion details.
             </span>
           )}

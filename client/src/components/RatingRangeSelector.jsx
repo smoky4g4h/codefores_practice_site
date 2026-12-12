@@ -97,23 +97,23 @@ export default function RatingRangeSelector({
   const rightPct = ((maxRating - MIN_RATING) / (MAX_RATING - MIN_RATING)) * 100;
 
   return (
-    <div className="space-y-4 rounded-xl border border-slate-800 bg-[#0f172a] p-4 sm:p-5">
+    <div className="space-y-4 rounded-xl border border-line bg-panel-2 p-4 sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h3 className="text-sm font-semibold text-slate-100">Problem Rating Range</h3>
-          <p className="text-xs text-slate-400">
+          <h3 className="text-sm font-semibold text-ink">Problem Rating Range</h3>
+          <p className="text-xs text-ink-3">
             Choose the difficulty window (800–3500, step 100) for your daily problems.
           </p>
         </div>
 
-        <div className="inline-flex rounded-lg border border-slate-700 bg-slate-900/90 p-1">
+        <div className="inline-flex rounded-lg border border-line-2 bg-panel-2/90 p-1">
           <button
             type="button"
             onClick={() => handleModeChange('manual')}
             className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition ${
               mode === 'manual'
-                ? 'bg-sky-500 text-slate-950 shadow-sm'
-                : 'text-slate-300 hover:text-white'
+                ? 'bg-sky-500 text-white shadow-sm'
+                : 'text-ink-2 hover:text-ink'
             }`}
           >
             <SlidersHorizontal className="h-3.5 w-3.5" />
@@ -126,10 +126,10 @@ export default function RatingRangeSelector({
             title={!isRated ? 'Auto mode requires a rated Codeforces account' : 'Track your current rating + offsets'}
             className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition ${
               mode === 'auto'
-                ? 'bg-sky-500 text-slate-950 shadow-sm'
+                ? 'bg-sky-500 text-white shadow-sm'
                 : isRated
-                ? 'text-slate-300 hover:text-white'
-                : 'cursor-not-allowed text-slate-600'
+                ? 'text-ink-2 hover:text-ink'
+                : 'cursor-not-allowed text-ink-4'
             }`}
           >
             <Sparkles className="h-3.5 w-3.5" />
@@ -162,7 +162,7 @@ export default function RatingRangeSelector({
                   className={`rounded-md border px-2.5 py-1 text-xs font-medium transition ${
                     isSelected
                       ? 'border-sky-400 bg-sky-500/20 text-sky-300'
-                      : 'border-slate-700 bg-slate-900/70 text-slate-300 hover:border-slate-600 hover:text-white'
+                      : 'border-line-2 bg-panel-2/70 text-ink-2 hover:border-line-2 hover:text-ink'
                   }`}
                 >
                   {preset.label}
@@ -173,7 +173,7 @@ export default function RatingRangeSelector({
               className={`rounded-md border px-2.5 py-1 text-xs font-medium ${
                 !activePreset
                   ? 'border-sky-400 bg-sky-500/20 text-sky-300'
-                  : 'border-slate-800 bg-slate-900/40 text-slate-500'
+                  : 'border-line bg-panel-2/40 text-ink-4'
               }`}
             >
               Custom
@@ -183,7 +183,7 @@ export default function RatingRangeSelector({
           {/* Dual-handle slider */}
           <div className="pt-2">
             <div className="relative h-6 flex items-center">
-              <div className="h-1.5 w-full rounded-full bg-slate-800" />
+              <div className="h-1.5 w-full rounded-full bg-panel-hover" />
               <div
                 className="absolute h-1.5 rounded-full bg-sky-500"
                 style={{ left: `${leftPct}%`, right: `${100 - rightPct}%` }}
@@ -223,7 +223,7 @@ export default function RatingRangeSelector({
                 className="dual-range-input absolute inset-0 w-full z-20"
               />
             </div>
-            <div className="mt-1 flex justify-between text-[11px] text-slate-500">
+            <div className="mt-1 flex justify-between text-[11px] text-ink-4">
               <span>800</span>
               <span>1400</span>
               <span>2100</span>
@@ -235,7 +235,7 @@ export default function RatingRangeSelector({
           {/* Number inputs */}
           <div className="grid grid-cols-2 gap-3">
             <label className="block">
-              <span className="mb-1 block text-xs text-slate-400">Min Rating</span>
+              <span className="mb-1 block text-xs text-ink-3">Min Rating</span>
               <input
                 type="number"
                 min={MIN_RATING}
@@ -250,11 +250,11 @@ export default function RatingRangeSelector({
                     minRating: Math.min(next, maxRating),
                   });
                 }}
-                className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm font-medium text-slate-100 focus:border-sky-500 focus:outline-none"
+                className="w-full rounded-lg border border-line-2 bg-panel-2 px-3 py-2 text-sm font-medium text-ink focus:border-sky-500 focus:outline-none"
               />
             </label>
             <label className="block">
-              <span className="mb-1 block text-xs text-slate-400">Max Rating</span>
+              <span className="mb-1 block text-xs text-ink-3">Max Rating</span>
               <input
                 type="number"
                 min={minRating}
@@ -269,20 +269,20 @@ export default function RatingRangeSelector({
                     maxRating: Math.max(next, minRating),
                   });
                 }}
-                className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm font-medium text-slate-100 focus:border-sky-500 focus:outline-none"
+                className="w-full rounded-lg border border-line-2 bg-panel-2 px-3 py-2 text-sm font-medium text-ink focus:border-sky-500 focus:outline-none"
               />
             </label>
           </div>
         </div>
       ) : (
         <div className="space-y-3">
-          <p className="text-xs text-slate-300">
+          <p className="text-xs text-ink-2">
             Range automatically tracks your current rating (
             <span className="font-semibold text-sky-300">{userRating}</span>) + offsets:
           </p>
           <div className="grid grid-cols-2 gap-3">
             <label className="block">
-              <span className="mb-1 block text-xs text-slate-400">Offset Min</span>
+              <span className="mb-1 block text-xs text-ink-3">Offset Min</span>
               <input
                 type="number"
                 step={100}
@@ -293,11 +293,11 @@ export default function RatingRangeSelector({
                   const next = Number(e.target.value);
                   onChange({ ...value, offsetMin: Math.min(next, offsetMax) });
                 }}
-                className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm font-medium text-slate-100 focus:border-sky-500 focus:outline-none"
+                className="w-full rounded-lg border border-line-2 bg-panel-2 px-3 py-2 text-sm font-medium text-ink focus:border-sky-500 focus:outline-none"
               />
             </label>
             <label className="block">
-              <span className="mb-1 block text-xs text-slate-400">Offset Max</span>
+              <span className="mb-1 block text-xs text-ink-3">Offset Max</span>
               <input
                 type="number"
                 step={100}
@@ -308,7 +308,7 @@ export default function RatingRangeSelector({
                   const next = Number(e.target.value);
                   onChange({ ...value, offsetMax: Math.max(next, offsetMin) });
                 }}
-                className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm font-medium text-slate-100 focus:border-sky-500 focus:outline-none"
+                className="w-full rounded-lg border border-line-2 bg-panel-2 px-3 py-2 text-sm font-medium text-ink focus:border-sky-500 focus:outline-none"
               />
             </label>
           </div>
@@ -319,29 +319,29 @@ export default function RatingRangeSelector({
       )}
 
       {/* Live Preview */}
-      <div className="flex items-center justify-between rounded-lg border border-slate-800 bg-slate-900/70 px-3 py-2.5 text-xs">
+      <div className="flex items-center justify-between rounded-lg border border-line bg-panel-2/70 px-3 py-2.5 text-xs">
         {previewLoading ? (
-          <span className="inline-flex items-center gap-2 text-slate-400">
+          <span className="inline-flex items-center gap-2 text-ink-3">
             <Loader2 className="h-3.5 w-3.5 animate-spin text-sky-400" />
             Checking available problems in {effectiveMin}–{effectiveMax}...
           </span>
         ) : previewError ? (
           <span className="text-amber-300">{previewError}</span>
         ) : preview ? (
-          <span className="inline-flex items-center gap-2 text-slate-200">
+          <span className="inline-flex items-center gap-2 text-ink">
             {preview.availableCount >= 10 ? (
               <CheckCircle2 className="h-4 w-4 text-emerald-400" />
             ) : (
               <AlertTriangle className="h-4 w-4 text-amber-400" />
             )}
             <span>
-              <strong className="text-white">{preview.availableCount.toLocaleString()}</strong>{' '}
+              <strong className="text-ink">{preview.availableCount.toLocaleString()}</strong>{' '}
               problems available in this range
               {handle ? ' (excluding solved/attempted)' : ''}
             </span>
           </span>
         ) : null}
-        <span className="font-mono text-[11px] text-slate-400">
+        <span className="font-mono text-[11px] text-ink-3">
           {effectiveMin}–{effectiveMax}
         </span>
       </div>

@@ -32,7 +32,7 @@ const ALL_COLUMNS = [
 ];
 
 const STATUS_BADGE = {
-  pending: 'border-slate-600/50 bg-slate-800 text-slate-300',
+  pending: 'border-line-2/50 bg-panel-hover text-ink-2',
   attempted: 'border-amber-500/40 bg-amber-500/15 text-amber-300',
   solved: 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300',
 };
@@ -122,7 +122,7 @@ function InlineNoteCell({ problemId, initialNotes, onSaved }) {
           onChange={handleChange}
           onBlur={handleBlur}
           placeholder="Add a note..."
-          className="w-full rounded border border-sky-500 bg-slate-950 px-2 py-1 text-xs text-slate-100 focus:outline-none"
+          className="w-full rounded border border-sky-500 bg-bg px-2 py-1 text-xs text-ink focus:outline-none"
         />
       </div>
     );
@@ -136,10 +136,10 @@ function InlineNoteCell({ problemId, initialNotes, onSaved }) {
       onKeyDown={(e) => {
         if (e.key === 'Enter') setEditing(true);
       }}
-      className="group min-w-[160px] max-w-[260px] cursor-pointer rounded px-1.5 py-1 hover:bg-slate-800/70"
+      className="group min-w-[160px] max-w-[260px] cursor-pointer rounded px-1.5 py-1 hover:bg-panel-hover/70"
     >
       <div className="flex items-center justify-between gap-2">
-        <span className={`truncate text-xs ${value ? 'text-slate-200' : 'text-slate-500 italic'}`}>
+        <span className={`truncate text-xs ${value ? 'text-ink' : 'text-ink-4 italic'}`}>
           {value || 'Click to add note...'}
         </span>
         {saveState === 'saving' && <span className="text-[10px] text-sky-400">saving...</span>}
@@ -321,20 +321,20 @@ export default function SheetView({ onRevisitChanged }) {
   return (
     <div className="space-y-4">
       {/* Filter Bar */}
-      <section className="space-y-3 rounded-2xl border border-slate-800 bg-[#111a2e] p-4 sm:p-5">
+      <section className="space-y-3 rounded-2xl border border-line bg-panel p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-base font-bold text-white">Problem Sheet</h2>
+          <h2 className="font-display text-base font-bold text-ink">Problem Sheet</h2>
           <div className="flex flex-wrap items-center gap-2">
             {data && (
-              <span className="text-xs text-slate-400">
-                Showing <strong className="text-white">{data.totalFiltered}</strong> of{' '}
-                <strong className="text-white">{data.totalAll}</strong>
+              <span className="text-xs text-ink-3">
+                Showing <strong className="text-ink">{data.totalFiltered}</strong> of{' '}
+                <strong className="text-ink">{data.totalAll}</strong>
               </span>
             )}
             <button
               type="button"
               onClick={clearFilters}
-              className="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-xs text-slate-300 hover:text-white"
+              className="rounded-lg border border-line-2 bg-panel-2 px-2.5 py-1 text-xs text-ink-2 hover:text-ink"
             >
               Clear all filters
             </button>
@@ -343,20 +343,20 @@ export default function SheetView({ onRevisitChanged }) {
 
         <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-6">
           <div className="relative lg:col-span-2">
-            <Search className="pointer-events-none absolute left-3 top-2.5 h-3.5 w-3.5 text-slate-500" />
+            <Search className="pointer-events-none absolute left-3 top-2.5 h-3.5 w-3.5 text-ink-4" />
             <input
               type="text"
               value={state.search}
               onChange={(e) => updateFilter({ search: e.target.value })}
               placeholder="Search problem name or notes..."
-              className="w-full rounded-lg border border-slate-700 bg-slate-900 py-2 pl-8 pr-3 text-xs text-white placeholder:text-slate-500 focus:border-sky-500 focus:outline-none"
+              className="w-full rounded-lg border border-line-2 bg-panel-2 py-2 pl-8 pr-3 text-xs text-ink placeholder:text-ink-4 focus:border-sky-500 focus:outline-none"
             />
           </div>
 
           <select
             value={state.status}
             onChange={(e) => updateFilter({ status: e.target.value })}
-            className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white focus:border-sky-500 focus:outline-none"
+            className="rounded-lg border border-line-2 bg-panel-2 px-3 py-2 text-xs text-ink focus:border-sky-500 focus:outline-none"
           >
             <option value="">All Statuses</option>
             <option value="pending">Pending</option>
@@ -367,7 +367,7 @@ export default function SheetView({ onRevisitChanged }) {
           <select
             value={state.hintsHidden}
             onChange={(e) => updateFilter({ hintsHidden: e.target.value })}
-            className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white focus:border-sky-500 focus:outline-none"
+            className="rounded-lg border border-line-2 bg-panel-2 px-3 py-2 text-xs text-ink focus:border-sky-500 focus:outline-none"
           >
             <option value="">Hints: Any</option>
             <option value="true">Solved w/ Hints Hidden</option>
@@ -379,7 +379,7 @@ export default function SheetView({ onRevisitChanged }) {
             value={state.dateFrom}
             onChange={(e) => updateFilter({ dateFrom: e.target.value })}
             aria-label="Date from"
-            className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white focus:border-sky-500 focus:outline-none"
+            className="rounded-lg border border-line-2 bg-panel-2 px-3 py-2 text-xs text-ink focus:border-sky-500 focus:outline-none"
           />
 
           <input
@@ -387,7 +387,7 @@ export default function SheetView({ onRevisitChanged }) {
             value={state.dateTo}
             onChange={(e) => updateFilter({ dateTo: e.target.value })}
             aria-label="Date to"
-            className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white focus:border-sky-500 focus:outline-none"
+            className="rounded-lg border border-line-2 bg-panel-2 px-3 py-2 text-xs text-ink focus:border-sky-500 focus:outline-none"
           />
         </div>
 
@@ -398,7 +398,7 @@ export default function SheetView({ onRevisitChanged }) {
             step={100}
             value={state.minRating}
             onChange={(e) => updateFilter({ minRating: e.target.value })}
-            className="w-28 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs text-white placeholder:text-slate-500 focus:border-sky-500 focus:outline-none"
+            className="w-28 rounded-lg border border-line-2 bg-panel-2 px-2.5 py-1.5 text-xs text-ink placeholder:text-ink-4 focus:border-sky-500 focus:outline-none"
           />
           <input
             type="number"
@@ -406,15 +406,15 @@ export default function SheetView({ onRevisitChanged }) {
             step={100}
             value={state.maxRating}
             onChange={(e) => updateFilter({ maxRating: e.target.value })}
-            className="w-28 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs text-white placeholder:text-slate-500 focus:border-sky-500 focus:outline-none"
+            className="w-28 rounded-lg border border-line-2 bg-panel-2 px-2.5 py-1.5 text-xs text-ink placeholder:text-ink-4 focus:border-sky-500 focus:outline-none"
           />
 
-          <label className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-slate-300 cursor-pointer">
+          <label className="inline-flex items-center gap-1.5 rounded-lg border border-line-2 bg-panel-2 px-3 py-1.5 text-xs text-ink-2 cursor-pointer">
             <input
               type="checkbox"
               checked={state.hasNotes}
               onChange={(e) => updateFilter({ hasNotes: e.target.checked })}
-              className="rounded border-slate-600 bg-slate-800 text-sky-500"
+              className="rounded border-line-2 bg-panel-hover text-sky-500"
             />
             Has notes
           </label>
@@ -426,7 +426,7 @@ export default function SheetView({ onRevisitChanged }) {
               value={tagQuery}
               onChange={(e) => setTagQuery(e.target.value)}
               placeholder="Filter by tag..."
-              className="w-36 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs text-white placeholder:text-slate-500 focus:border-sky-500 focus:outline-none"
+              className="w-36 rounded-lg border border-line-2 bg-panel-2 px-2.5 py-1.5 text-xs text-ink placeholder:text-ink-4 focus:border-sky-500 focus:outline-none"
             />
             {state.tags.length > 0 && (
               <button
@@ -452,7 +452,7 @@ export default function SheetView({ onRevisitChanged }) {
               </span>
             ))}
             {tagQuery.trim() && filteredTagOptions.length > 0 && (
-              <div className="absolute left-0 top-9 z-20 flex max-w-xs flex-wrap gap-1 rounded-lg border border-slate-700 bg-slate-950 p-2 shadow-xl">
+              <div className="absolute left-0 top-9 z-20 flex max-w-xs flex-wrap gap-1 rounded-lg border border-line-2 bg-bg p-2 shadow-xl">
                 {filteredTagOptions.map((t) => (
                   <button
                     key={t.tag}
@@ -461,7 +461,7 @@ export default function SheetView({ onRevisitChanged }) {
                       updateFilter({ tags: [...state.tags, t.tag] });
                       setTagQuery('');
                     }}
-                    className="rounded border border-slate-700 bg-slate-900 px-2 py-0.5 text-[11px] text-slate-300 hover:border-sky-500 hover:text-white"
+                    className="rounded border border-line-2 bg-panel-2 px-2 py-0.5 text-[11px] text-ink-2 hover:border-sky-500 hover:text-ink"
                   >
                     + {t.tag}
                   </button>
@@ -473,21 +473,21 @@ export default function SheetView({ onRevisitChanged }) {
       </section>
 
       {/* Summary Strip & Actions */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-800 bg-[#0f172a] px-4 py-3 text-xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-panel-2 px-4 py-3 text-xs">
         {data?.summary ? (
-          <div className="flex flex-wrap items-center gap-4 text-slate-300">
+          <div className="flex flex-wrap items-center gap-4 text-ink-2">
             <span>
-              Total: <strong className="text-white">{data.summary.total}</strong>
+              Total: <strong className="text-ink">{data.summary.total}</strong>
             </span>
             <span>
               Solved: <strong className="text-emerald-300">{data.summary.solvedPct}%</strong>
             </span>
             <span>
-              Avg Rating: <strong className="text-white">{data.summary.avgRating || '—'}</strong>
+              Avg Rating: <strong className="text-ink">{data.summary.avgRating || '—'}</strong>
             </span>
             <span>
               Avg Time:{' '}
-              <strong className="text-white">{formatDuration(data.summary.avgTimeTakenSeconds)}</strong>
+              <strong className="text-ink">{formatDuration(data.summary.avgTimeTakenSeconds)}</strong>
             </span>
           </div>
         ) : (
@@ -499,17 +499,17 @@ export default function SheetView({ onRevisitChanged }) {
             <button
               type="button"
               onClick={() => setShowColMenu((s) => !s)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-200 hover:border-slate-600"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-line-2 bg-panel-2 px-3 py-1.5 text-xs font-medium text-ink hover:border-line-2"
             >
               <Columns3 className="h-3.5 w-3.5 text-sky-400" />
               Columns
             </button>
             {showColMenu && (
-              <div className="absolute right-0 top-9 z-30 w-44 rounded-xl border border-slate-700 bg-slate-950 p-2 shadow-2xl">
+              <div className="absolute right-0 top-9 z-30 w-44 rounded-xl border border-line-2 bg-bg p-2 shadow-2xl">
                 {ALL_COLUMNS.map((c) => (
                   <label
                     key={c.key}
-                    className="flex items-center gap-2 rounded px-2 py-1 text-xs text-slate-200 hover:bg-slate-900 cursor-pointer"
+                    className="flex items-center gap-2 rounded px-2 py-1 text-xs text-ink hover:bg-panel-2 cursor-pointer"
                   >
                     <input
                       type="checkbox"
@@ -522,7 +522,7 @@ export default function SheetView({ onRevisitChanged }) {
                             : [...prev, c.key]
                         );
                       }}
-                      className="rounded border-slate-600 bg-slate-800 text-sky-500"
+                      className="rounded border-line-2 bg-panel-hover text-sky-500"
                     />
                     {c.label}
                   </label>
@@ -534,7 +534,7 @@ export default function SheetView({ onRevisitChanged }) {
           <a
             href={exportFilteredUrl}
             download
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-200 hover:border-sky-500"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-line-2 bg-panel-2 px-3 py-1.5 text-xs font-medium text-ink hover:border-sky-500"
           >
             <Download className="h-3.5 w-3.5 text-sky-400" />
             Export Filtered CSV
@@ -543,7 +543,7 @@ export default function SheetView({ onRevisitChanged }) {
           <a
             href={exportAllUrl}
             download
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-200 hover:border-emerald-500"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-line-2 bg-panel-2 px-3 py-1.5 text-xs font-medium text-ink hover:border-emerald-500"
           >
             <Download className="h-3.5 w-3.5 text-emerald-400" />
             Export All
@@ -553,9 +553,9 @@ export default function SheetView({ onRevisitChanged }) {
 
       {/* Table */}
       {loading && !data ? (
-        <div className="space-y-2 rounded-2xl border border-slate-800 bg-[#111a2e] p-4">
+        <div className="space-y-2 rounded-2xl border border-line bg-panel p-4">
           {[1, 2, 3, 4, 5].map((i) => (
-            <div key={i} className="h-10 animate-pulse rounded bg-slate-800/70" />
+            <div key={i} className="h-10 animate-pulse rounded bg-panel-hover/70" />
           ))}
         </div>
       ) : error ? (
@@ -570,37 +570,37 @@ export default function SheetView({ onRevisitChanged }) {
           </button>
         </div>
       ) : !data || data.rows.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-800 bg-[#111a2e] p-10 text-center text-xs text-slate-400">
+        <div className="rounded-2xl border border-dashed border-line bg-panel p-10 text-center text-xs text-ink-3">
           No problems match the current filters.
         </div>
       ) : (
-        <div className="overflow-hidden rounded-2xl border border-slate-800 bg-[#111a2e]">
+        <div className="overflow-hidden rounded-2xl border border-line bg-panel">
           <div className="max-h-[65vh] overflow-auto">
             <table className="w-full border-collapse text-left text-xs">
-              <thead className="sticky top-0 z-20 bg-[#0f172a] text-[11px] uppercase tracking-wider text-slate-400 shadow-sm">
+              <thead className="sticky top-0 z-20 bg-panel-2 text-[11px] uppercase tracking-wider text-ink-3 shadow-sm">
                 <tr>
                   {isColVisible('date') && (
                     <th className="whitespace-nowrap px-3 py-3">
-                      <button type="button" onClick={() => toggleSort('date')} className="inline-flex items-center gap-1 hover:text-white">
+                      <button type="button" onClick={() => toggleSort('date')} className="inline-flex items-center gap-1 hover:text-ink">
                         Date <SortIcon colKey="date" />
                       </button>
                     </th>
                   )}
-                  <th className="sticky left-0 z-30 whitespace-nowrap bg-[#0f172a] px-3 py-3 shadow-[2px_0_6px_rgba(0,0,0,0.35)]">
-                    <button type="button" onClick={() => toggleSort('name')} className="inline-flex items-center gap-1 hover:text-white">
+                  <th className="sticky left-0 z-30 whitespace-nowrap bg-panel-2 px-3 py-3 shadow-[2px_0_6px_rgba(0,0,0,0.35)]">
+                    <button type="button" onClick={() => toggleSort('name')} className="inline-flex items-center gap-1 hover:text-ink">
                       Problem <SortIcon colKey="name" />
                     </button>
                   </th>
                   {isColVisible('problemCode') && (
                     <th className="whitespace-nowrap px-3 py-3">
-                      <button type="button" onClick={() => toggleSort('problemCode')} className="inline-flex items-center gap-1 hover:text-white">
+                      <button type="button" onClick={() => toggleSort('problemCode')} className="inline-flex items-center gap-1 hover:text-ink">
                         Code <SortIcon colKey="problemCode" />
                       </button>
                     </th>
                   )}
                   {isColVisible('rating') && (
                     <th className="whitespace-nowrap px-3 py-3">
-                      <button type="button" onClick={() => toggleSort('rating')} className="inline-flex items-center gap-1 hover:text-white">
+                      <button type="button" onClick={() => toggleSort('rating')} className="inline-flex items-center gap-1 hover:text-ink">
                         Rating <SortIcon colKey="rating" />
                       </button>
                     </th>
@@ -608,35 +608,35 @@ export default function SheetView({ onRevisitChanged }) {
                   {isColVisible('tags') && <th className="whitespace-nowrap px-3 py-3">Tags</th>}
                   {isColVisible('status') && (
                     <th className="whitespace-nowrap px-3 py-3">
-                      <button type="button" onClick={() => toggleSort('status')} className="inline-flex items-center gap-1 hover:text-white">
+                      <button type="button" onClick={() => toggleSort('status')} className="inline-flex items-center gap-1 hover:text-ink">
                         Status <SortIcon colKey="status" />
                       </button>
                     </th>
                   )}
                   {isColVisible('attempts') && (
                     <th className="whitespace-nowrap px-3 py-3">
-                      <button type="button" onClick={() => toggleSort('attempts')} className="inline-flex items-center gap-1 hover:text-white">
+                      <button type="button" onClick={() => toggleSort('attempts')} className="inline-flex items-center gap-1 hover:text-ink">
                         Attempts <SortIcon colKey="attempts" />
                       </button>
                     </th>
                   )}
                   {isColVisible('timeTakenSeconds') && (
                     <th className="whitespace-nowrap px-3 py-3">
-                      <button type="button" onClick={() => toggleSort('timeTakenSeconds')} className="inline-flex items-center gap-1 hover:text-white">
+                      <button type="button" onClick={() => toggleSort('timeTakenSeconds')} className="inline-flex items-center gap-1 hover:text-ink">
                         Time <SortIcon colKey="timeTakenSeconds" />
                       </button>
                     </th>
                   )}
                   {isColVisible('xpEarned') && (
                     <th className="whitespace-nowrap px-3 py-3">
-                      <button type="button" onClick={() => toggleSort('xpEarned')} className="inline-flex items-center gap-1 hover:text-white">
+                      <button type="button" onClick={() => toggleSort('xpEarned')} className="inline-flex items-center gap-1 hover:text-ink">
                         XP <SortIcon colKey="xpEarned" />
                       </button>
                     </th>
                   )}
                   {isColVisible('hintsHidden') && (
                     <th className="whitespace-nowrap px-3 py-3">
-                      <button type="button" onClick={() => toggleSort('hintsHidden')} className="inline-flex items-center gap-1 hover:text-white">
+                      <button type="button" onClick={() => toggleSort('hintsHidden')} className="inline-flex items-center gap-1 hover:text-ink">
                         Hints Hidden <SortIcon colKey="hintsHidden" />
                       </button>
                     </th>
@@ -645,29 +645,29 @@ export default function SheetView({ onRevisitChanged }) {
                   <th className="whitespace-nowrap px-3 py-3">Revisit</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/80">
+              <tbody className="divide-y divide-line/80">
                 {data.rows.map((row) => {
                   const rs = getRankStyle(row.rating);
                   return (
-                    <tr key={row.id} className="hover:bg-slate-900/50">
+                    <tr key={row.id} className="hover:bg-panel-2/50">
                       {isColVisible('date') && (
-                        <td className="whitespace-nowrap px-3 py-2.5 font-mono text-slate-400">
+                        <td className="whitespace-nowrap px-3 py-2.5 font-mono text-ink-3">
                           {row.date}
                         </td>
                       )}
-                      <td className="sticky left-0 z-10 max-w-[220px] truncate bg-[#111a2e] px-3 py-2.5 shadow-[2px_0_6px_rgba(0,0,0,0.35)]">
+                      <td className="sticky left-0 z-10 max-w-[220px] truncate bg-panel px-3 py-2.5 shadow-[2px_0_6px_rgba(0,0,0,0.35)]">
                         <a
                           href={row.url}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-1 font-medium text-slate-100 hover:text-sky-400"
+                          className="inline-flex items-center gap-1 font-medium text-ink hover:text-sky-400"
                         >
                           <span className="truncate">{row.name}</span>
-                          <ExternalLink className="h-3 w-3 shrink-0 text-slate-500" />
+                          <ExternalLink className="h-3 w-3 shrink-0 text-ink-4" />
                         </a>
                       </td>
                       {isColVisible('problemCode') && (
-                        <td className="whitespace-nowrap px-3 py-2.5 font-mono text-slate-300">
+                        <td className="whitespace-nowrap px-3 py-2.5 font-mono text-ink-2">
                           {row.problemCode}
                         </td>
                       )}
@@ -682,12 +682,12 @@ export default function SheetView({ onRevisitChanged }) {
                         <td className="px-3 py-2.5">
                           <div className="flex max-w-[220px] flex-wrap gap-1">
                             {row.tags.slice(0, 3).map((t) => (
-                              <span key={t} className="rounded bg-slate-800 px-1.5 py-0.5 text-[10px] text-slate-300">
+                              <span key={t} className="rounded bg-panel-hover px-1.5 py-0.5 text-[10px] text-ink-2">
                                 {t}
                               </span>
                             ))}
                             {row.tags.length > 3 && (
-                              <span className="text-[10px] text-slate-500">+{row.tags.length - 3}</span>
+                              <span className="text-[10px] text-ink-4">+{row.tags.length - 3}</span>
                             )}
                           </div>
                         </td>
@@ -700,10 +700,10 @@ export default function SheetView({ onRevisitChanged }) {
                         </td>
                       )}
                       {isColVisible('attempts') && (
-                        <td className="whitespace-nowrap px-3 py-2.5 text-slate-300">{row.attempts}</td>
+                        <td className="whitespace-nowrap px-3 py-2.5 text-ink-2">{row.attempts}</td>
                       )}
                       {isColVisible('timeTakenSeconds') && (
-                        <td className="whitespace-nowrap px-3 py-2.5 text-slate-300">
+                        <td className="whitespace-nowrap px-3 py-2.5 text-ink-2">
                           {formatDuration(row.timeTakenSeconds)}
                         </td>
                       )}
@@ -713,7 +713,7 @@ export default function SheetView({ onRevisitChanged }) {
                         </td>
                       )}
                       {isColVisible('hintsHidden') && (
-                        <td className="whitespace-nowrap px-3 py-2.5 text-slate-300">
+                        <td className="whitespace-nowrap px-3 py-2.5 text-ink-2">
                           {row.hintsHidden ? 'Yes' : 'No'}
                         </td>
                       )}
@@ -733,7 +733,7 @@ export default function SheetView({ onRevisitChanged }) {
                           className={`inline-flex items-center gap-1 rounded border px-2 py-1 text-[11px] font-medium transition ${
                             row.inRevisit
                               ? 'border-amber-500/40 bg-amber-500/15 text-amber-200 hover:bg-amber-500/25'
-                              : 'border-slate-700 bg-slate-900 text-slate-300 hover:border-sky-500 hover:text-white'
+                              : 'border-line-2 bg-panel-2 text-ink-2 hover:border-sky-500 hover:text-ink'
                           }`}
                         >
                           {row.inRevisit ? (
@@ -755,17 +755,17 @@ export default function SheetView({ onRevisitChanged }) {
           </div>
 
           {/* Pagination */}
-          <div className="flex items-center justify-between border-t border-slate-800 px-4 py-2.5 text-xs text-slate-400">
+          <div className="flex items-center justify-between border-t border-line px-4 py-2.5 text-xs text-ink-3">
             <span>
-              Page <strong className="text-white">{data.page}</strong> of{' '}
-              <strong className="text-white">{data.totalPages}</strong>
+              Page <strong className="text-ink">{data.page}</strong> of{' '}
+              <strong className="text-ink">{data.totalPages}</strong>
             </span>
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 disabled={data.page <= 1}
                 onClick={() => setState((p) => ({ ...p, page: p.page - 1 }))}
-                className="inline-flex items-center gap-1 rounded border border-slate-700 bg-slate-900 px-2.5 py-1 text-slate-200 hover:bg-slate-800 disabled:opacity-40"
+                className="inline-flex items-center gap-1 rounded border border-line-2 bg-panel-2 px-2.5 py-1 text-ink hover:bg-panel-hover disabled:opacity-40"
               >
                 <ChevronLeft className="h-3.5 w-3.5" /> Prev
               </button>
@@ -773,7 +773,7 @@ export default function SheetView({ onRevisitChanged }) {
                 type="button"
                 disabled={data.page >= data.totalPages}
                 onClick={() => setState((p) => ({ ...p, page: p.page + 1 }))}
-                className="inline-flex items-center gap-1 rounded border border-slate-700 bg-slate-900 px-2.5 py-1 text-slate-200 hover:bg-slate-800 disabled:opacity-40"
+                className="inline-flex items-center gap-1 rounded border border-line-2 bg-panel-2 px-2.5 py-1 text-ink hover:bg-panel-hover disabled:opacity-40"
               >
                 Next <ChevronRight className="h-3.5 w-3.5" />
               </button>

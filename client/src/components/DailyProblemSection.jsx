@@ -46,7 +46,7 @@ function formatLastSynced(ts) {
 }
 
 const STATUS_BADGE = {
-  pending: 'border-slate-600/50 bg-slate-800 text-slate-300',
+  pending: 'border-line-2/50 bg-panel-hover text-ink-2',
   attempted: 'border-amber-500/40 bg-amber-500/15 text-amber-300',
   solved: 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300',
 };
@@ -131,16 +131,16 @@ export default function DailyProblemSection({
 
   if (loading) {
     return (
-      <section className="rounded-2xl border border-slate-800 bg-[#111a2e] p-5 sm:p-6">
+      <section className="rounded-2xl border border-line bg-panel p-5 sm:p-6">
         <div className="mb-4 flex items-center justify-between">
-          <div className="h-5 w-48 animate-pulse rounded bg-slate-800" />
-          <div className="h-5 w-32 animate-pulse rounded bg-slate-800" />
+          <div className="h-5 w-48 animate-pulse rounded bg-panel-hover" />
+          <div className="h-5 w-32 animate-pulse rounded bg-panel-hover" />
         </div>
         <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
           {[1, 2, 3, 4].map((n) => (
             <div
               key={n}
-              className="h-32 animate-pulse rounded-xl border border-slate-800 bg-slate-900/60"
+              className="h-32 animate-pulse rounded-xl border border-line bg-panel-2/60"
             />
           ))}
         </div>
@@ -179,12 +179,12 @@ export default function DailyProblemSection({
       : 0;
 
   return (
-    <section className="space-y-4 rounded-2xl border border-slate-800 bg-[#111a2e] p-5 sm:p-6">
+    <section className="space-y-4 rounded-2xl border border-line bg-panel p-5 sm:p-6">
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <div className="flex flex-wrap items-center gap-2.5">
-            <h2 className="text-base font-bold text-white">Today&apos;s Problems</h2>
+            <h2 className="font-display text-base font-bold text-ink">Today&apos;s Problems</h2>
             <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-xs font-semibold text-emerald-300">
               {dailySet.solvedCount}/{dailySet.totalCount} solved
             </span>
@@ -192,16 +192,16 @@ export default function DailyProblemSection({
               Range: {dailySet.minRating}–{dailySet.maxRating}
             </span>
           </div>
-          <div className="mt-1.5 flex flex-wrap items-center gap-4 text-xs text-slate-400">
+          <div className="mt-1.5 flex flex-wrap items-center gap-4 text-xs text-ink-3">
             <span className="inline-flex items-center gap-1.5">
-              <Clock className="h-3.5 w-3.5 text-slate-500" />
-              Resets in <strong className="font-mono text-slate-200">{countdown}</strong>
+              <Clock className="h-3.5 w-3.5 text-ink-4" />
+              Resets in <strong className="font-mono text-ink">{countdown}</strong>
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <Dices className="h-3.5 w-3.5 text-slate-500" />
-              <strong className="text-slate-200">{dailySet.rerollsRemaining}</strong>/2 rerolls left
+              <Dices className="h-3.5 w-3.5 text-ink-4" />
+              <strong className="text-ink">{dailySet.rerollsRemaining}</strong>/2 rerolls left
             </span>
-            <span className="text-slate-500">{formatLastSynced(lastSyncedAt)}</span>
+            <span className="text-ink-4">{formatLastSynced(lastSyncedAt)}</span>
           </div>
         </div>
 
@@ -219,7 +219,7 @@ export default function DailyProblemSection({
           <button
             type="button"
             onClick={() => setHideTags((h) => !h)}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-slate-600 hover:text-white"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-line-2 bg-panel-2 px-3 py-1.5 text-xs font-medium text-ink transition hover:border-line-2 hover:text-ink"
           >
             {hideTags ? <Eye className="h-3.5 w-3.5 text-sky-400" /> : <EyeOff className="h-3.5 w-3.5 text-sky-400" />}
             {hideTags ? 'Show Tags' : 'Hide Tags'}
@@ -229,7 +229,7 @@ export default function DailyProblemSection({
             type="button"
             onClick={() => setConfirmRegen(true)}
             disabled={regenerating}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-slate-600 hover:text-white disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-line-2 bg-panel-2 px-3 py-1.5 text-xs font-medium text-ink transition hover:border-line-2 hover:text-ink disabled:opacity-50"
           >
             {regenerating ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin text-sky-400" />
@@ -242,7 +242,7 @@ export default function DailyProblemSection({
       </div>
 
       {/* Progress bar */}
-      <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
+      <div className="h-1.5 w-full overflow-hidden rounded-full bg-panel-hover">
         <div
           className="h-full rounded-full bg-emerald-500 transition-all duration-300"
           style={{ width: `${progressPct}%` }}
@@ -274,7 +274,7 @@ export default function DailyProblemSection({
 
       {/* Problem Cards */}
       {dailySet.problems.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-slate-800 bg-slate-900/40 p-8 text-center text-xs text-slate-400">
+        <div className="rounded-xl border border-dashed border-line bg-panel-2/40 p-8 text-center text-xs text-ink-3">
           No problems could be generated for this range. Adjust your rating range or tag filters in Settings, then click{' '}
           <strong>Regenerate Unsolved</strong>.
         </div>
@@ -292,14 +292,14 @@ export default function DailyProblemSection({
                 className={`flex flex-col justify-between rounded-xl border p-4 transition ${
                   isSolved
                     ? 'border-emerald-500/30 bg-emerald-950/15'
-                    : 'border-slate-800 bg-[#0f172a] hover:border-slate-700'
+                    : 'border-line bg-panel-2 hover:border-line-2'
                 }`}
               >
                 <div className="space-y-2.5">
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-mono text-xs text-slate-400">
+                        <span className="font-mono text-xs text-ink-3">
                           {p.contestId}
                           {p.index}
                         </span>
@@ -309,7 +309,7 @@ export default function DailyProblemSection({
                           {p.rating}
                         </span>
                         {p.slotType && (
-                          <span className="inline-flex items-center gap-1 rounded border border-slate-700 bg-slate-900 px-1.5 py-0.5 text-[10px] font-medium text-slate-300">
+                          <span className="inline-flex items-center gap-1 rounded border border-line-2 bg-panel-2 px-1.5 py-0.5 text-[10px] font-medium text-ink-2">
                             {p.slotType === 'weak_tag' && (
                               <Sparkles className="h-2.5 w-2.5 text-amber-400" />
                             )}
@@ -322,10 +322,10 @@ export default function DailyProblemSection({
                         href={p.url}
                         target="_blank"
                         rel="noreferrer"
-                        className="mt-1.5 inline-flex items-center gap-1.5 text-sm font-semibold text-white hover:text-sky-400"
+                        className="mt-1.5 inline-flex items-center gap-1.5 text-sm font-semibold text-ink hover:text-sky-400"
                       >
                         <span className="truncate">{p.name}</span>
-                        <ExternalLink className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+                        <ExternalLink className="h-3.5 w-3.5 shrink-0 text-ink-3" />
                       </a>
                     </div>
 
@@ -341,7 +341,7 @@ export default function DailyProblemSection({
 
                   {/* Time taken & Attempts metadata */}
                   {(isSolved || p.attempts > 0) && (
-                    <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-400">
+                    <div className="flex flex-wrap items-center gap-3 text-[11px] text-ink-3">
                       {isSolved && timeTakenStr && (
                         <span className="inline-flex items-center gap-1 text-emerald-300">
                           <Timer className="h-3 w-3" />
@@ -359,7 +359,7 @@ export default function DailyProblemSection({
                   {/* Tags */}
                   <div className="min-h-[24px]">
                     {hideTags ? (
-                      <span className="inline-block rounded border border-slate-800 bg-slate-900/70 px-2 py-0.5 text-[11px] text-slate-500">
+                      <span className="inline-block rounded border border-line bg-panel-2/70 px-2 py-0.5 text-[11px] text-ink-4">
                         Tags hidden (practice mode)
                       </span>
                     ) : p.tags.length > 0 ? (
@@ -367,20 +367,20 @@ export default function DailyProblemSection({
                         {p.tags.map((tag) => (
                           <span
                             key={tag}
-                            className="rounded border border-slate-700/80 bg-slate-900 px-2 py-0.5 text-[10px] text-slate-300"
+                            className="rounded border border-line-2/80 bg-panel-2 px-2 py-0.5 text-[10px] text-ink-2"
                           >
                             {tag}
                           </span>
                         ))}
                       </div>
                     ) : (
-                      <span className="text-[11px] text-slate-500">No tags</span>
+                      <span className="text-[11px] text-ink-4">No tags</span>
                     )}
                   </div>
                 </div>
 
                 {/* Card Footer */}
-                <div className="mt-3 flex items-center justify-between border-t border-slate-800/80 pt-2.5 text-[11px] text-slate-400">
+                <div className="mt-3 flex items-center justify-between border-t border-line/80 pt-2.5 text-[11px] text-ink-3">
                   <a
                     href={p.url}
                     target="_blank"
@@ -400,7 +400,7 @@ export default function DailyProblemSection({
                           ? 'Daily reroll limit (2) reached'
                           : 'Replace with another problem in your range'
                       }
-                      className="inline-flex items-center gap-1 rounded-md border border-slate-700 bg-slate-900 px-2 py-1 text-[11px] font-medium text-slate-200 transition hover:border-sky-500 hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+                      className="inline-flex items-center gap-1 rounded-md border border-line-2 bg-panel-2 px-2 py-1 text-[11px] font-medium text-ink transition hover:border-sky-500 hover:text-ink disabled:cursor-not-allowed disabled:opacity-40"
                     >
                       {isRerolling ? (
                         <Loader2 className="h-3 w-3 animate-spin" />
@@ -420,9 +420,9 @@ export default function DailyProblemSection({
       {/* Confirmation Modal for Regenerating Unsolved */}
       {confirmRegen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-md rounded-2xl border border-slate-700 bg-[#111a2e] p-5 shadow-2xl">
-            <h3 className="text-sm font-semibold text-white">Regenerate Unsolved Problems?</h3>
-            <p className="mt-2 text-xs text-slate-300">
+          <div className="w-full max-w-md rounded-2xl border border-line-2 bg-panel p-5 shadow-2xl">
+            <h3 className="text-sm font-semibold text-ink">Regenerate Unsolved Problems?</h3>
+            <p className="mt-2 text-xs text-ink-2">
               This will replace all unsolved problems in today&apos;s set using your current rating
               range (<strong>{settings?.minRating}–{settings?.maxRating}</strong>). Any problems you
               already solved today will be kept.
@@ -431,14 +431,14 @@ export default function DailyProblemSection({
               <button
                 type="button"
                 onClick={() => setConfirmRegen(false)}
-                className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-300 hover:text-white"
+                className="rounded-lg border border-line-2 bg-panel-2 px-3 py-1.5 text-xs font-medium text-ink-2 hover:text-ink"
               >
                 Cancel
               </button>
               <button
                 type="button"
                 onClick={handleRegenerate}
-                className="rounded-lg bg-sky-500 px-3 py-1.5 text-xs font-semibold text-slate-950 hover:bg-sky-400"
+                className="rounded-lg bg-sky-500 px-3 py-1.5 text-xs font-semibold text-white hover:bg-sky-400"
               >
                 Regenerate
               </button>

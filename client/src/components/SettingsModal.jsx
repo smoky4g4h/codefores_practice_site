@@ -159,17 +159,17 @@ export default function SettingsModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
-      <div className="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-slate-700 bg-[#111a2e] shadow-2xl">
-        <div className="flex items-center justify-between border-b border-slate-800 px-5 py-4">
+      <div className="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-line-2 bg-panel shadow-2xl">
+        <div className="flex items-center justify-between border-b border-line px-5 py-4">
           <div>
-            <h2 className="text-base font-semibold text-white">Settings</h2>
-            <p className="text-xs text-slate-400">Configure problem generation, notifications, theme, and data.</p>
+            <h2 className="text-base font-semibold text-ink">Settings</h2>
+            <p className="text-xs text-ink-3">Configure problem generation, notifications, theme, and data.</p>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close settings"
-            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white"
+            className="rounded-lg p-1.5 text-ink-3 hover:bg-panel-hover hover:text-ink"
           >
             <X className="h-5 w-5" />
           </button>
@@ -177,7 +177,7 @@ export default function SettingsModal({
 
         <div className="flex flex-1 flex-col overflow-hidden sm:flex-row">
           {/* Section Sidebar */}
-          <nav className="flex shrink-0 gap-1 overflow-x-auto border-b border-slate-800 bg-[#0f172a] p-2 sm:w-48 sm:flex-col sm:border-b-0 sm:border-r">
+          <nav className="flex shrink-0 gap-1 overflow-x-auto border-b border-line bg-panel-2 p-2 sm:w-48 sm:flex-col sm:border-b-0 sm:border-r">
             {SECTIONS.map((s) => {
               const Icon = s.icon;
               return (
@@ -187,8 +187,8 @@ export default function SettingsModal({
                   onClick={() => setSection(s.id)}
                   className={`inline-flex shrink-0 items-center gap-2 rounded-lg px-3 py-2 text-left text-xs font-medium transition ${
                     section === s.id
-                      ? 'bg-sky-500 text-slate-950'
-                      : 'text-slate-300 hover:bg-slate-800/70 hover:text-white'
+                      ? 'bg-sky-500 text-white'
+                      : 'text-ink-2 hover:bg-panel-hover/70 hover:text-ink'
                   }`}
                 >
                   <Icon className="h-3.5 w-3.5" />
@@ -210,9 +210,9 @@ export default function SettingsModal({
                   preferredTags={form.preferredTags}
                   avoidedTags={form.avoidedTags}
                 />
-                <div className="grid grid-cols-1 gap-4 rounded-xl border border-slate-800 bg-[#0f172a] p-4 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-4 rounded-xl border border-line bg-panel-2 p-4 sm:grid-cols-2">
                   <label className="block">
-                    <span className="mb-1 block text-xs text-slate-400">Daily Problems (1–8)</span>
+                    <span className="mb-1 block text-xs text-ink-3">Daily Problems (1–8)</span>
                     <input
                       type="number"
                       min={1}
@@ -224,20 +224,20 @@ export default function SettingsModal({
                           dailyCount: Math.max(1, Math.min(8, Number(e.target.value) || 4)),
                         }))
                       }
-                      className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white focus:border-sky-500 focus:outline-none"
+                      className="w-full rounded-lg border border-line-2 bg-panel-2 px-3 py-2 text-sm text-ink focus:border-sky-500 focus:outline-none"
                     />
                   </label>
                   <label className="block">
-                    <span className="mb-1 block text-xs text-slate-400">Day Reset Time (Local)</span>
+                    <span className="mb-1 block text-xs text-ink-3">Day Reset Time (Local)</span>
                     <input
                       type="time"
                       value={form.resetTime}
                       onChange={(e) => setForm((p) => ({ ...p, resetTime: e.target.value || '00:00' }))}
-                      className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white focus:border-sky-500 focus:outline-none"
+                      className="w-full rounded-lg border border-line-2 bg-panel-2 px-3 py-2 text-sm text-ink focus:border-sky-500 focus:outline-none"
                     />
                   </label>
                   <label className="block">
-                    <span className="mb-1 block text-xs text-slate-400">Weekday Count (optional)</span>
+                    <span className="mb-1 block text-xs text-ink-3">Weekday Count (optional)</span>
                     <input
                       type="number"
                       min={1}
@@ -245,11 +245,11 @@ export default function SettingsModal({
                       placeholder="Same as daily"
                       value={form.weekdayCount}
                       onChange={(e) => setForm((p) => ({ ...p, weekdayCount: e.target.value }))}
-                      className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white placeholder:text-slate-600 focus:border-sky-500 focus:outline-none"
+                      className="w-full rounded-lg border border-line-2 bg-panel-2 px-3 py-2 text-sm text-ink placeholder:text-ink-4 focus:border-sky-500 focus:outline-none"
                     />
                   </label>
                   <label className="block">
-                    <span className="mb-1 block text-xs text-slate-400">Weekend Count (optional)</span>
+                    <span className="mb-1 block text-xs text-ink-3">Weekend Count (optional)</span>
                     <input
                       type="number"
                       min={1}
@@ -257,17 +257,17 @@ export default function SettingsModal({
                       placeholder="Same as daily"
                       value={form.weekendCount}
                       onChange={(e) => setForm((p) => ({ ...p, weekendCount: e.target.value }))}
-                      className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white placeholder:text-slate-600 focus:border-sky-500 focus:outline-none"
+                      className="w-full rounded-lg border border-line-2 bg-panel-2 px-3 py-2 text-sm text-ink placeholder:text-ink-4 focus:border-sky-500 focus:outline-none"
                     />
                   </label>
                 </div>
-                <div className="space-y-4 rounded-xl border border-slate-800 bg-[#0f172a] p-4">
-                  <label className="flex cursor-pointer items-center justify-between gap-3 rounded-lg border border-slate-800 bg-slate-900/70 px-3 py-2.5">
+                <div className="space-y-4 rounded-xl border border-line bg-panel-2 p-4">
+                  <label className="flex cursor-pointer items-center justify-between gap-3 rounded-lg border border-line bg-panel-2/70 px-3 py-2.5">
                     <div>
-                      <span className="block text-xs font-medium text-slate-200">
+                      <span className="block text-xs font-medium text-ink">
                         Hide problem tags by default
                       </span>
-                      <span className="block text-[11px] text-slate-400">
+                      <span className="block text-[11px] text-ink-3">
                         Practice without hints (+10% XP bonus when solved).
                       </span>
                     </div>
@@ -275,7 +275,7 @@ export default function SettingsModal({
                       type="checkbox"
                       checked={form.hideTags}
                       onChange={(e) => setForm((p) => ({ ...p, hideTags: e.target.checked }))}
-                      className="h-4 w-4 rounded border-slate-600 bg-slate-800 text-sky-500"
+                      className="h-4 w-4 rounded border-line-2 bg-panel-hover text-sky-500"
                     />
                   </label>
                   <TagPicker
@@ -297,11 +297,11 @@ export default function SettingsModal({
             )}
 
             {section === 'rewards' && (
-              <div className="space-y-4 rounded-xl border border-slate-800 bg-[#0f172a] p-4">
-                <label className="flex cursor-pointer items-center justify-between gap-3 rounded-lg border border-slate-800 bg-slate-900/70 px-3 py-2.5">
+              <div className="space-y-4 rounded-xl border border-line bg-panel-2 p-4">
+                <label className="flex cursor-pointer items-center justify-between gap-3 rounded-lg border border-line bg-panel-2/70 px-3 py-2.5">
                   <div>
-                    <span className="block text-xs font-medium text-slate-200">Auto-use streak freeze</span>
-                    <span className="block text-[11px] text-slate-400">
+                    <span className="block text-xs font-medium text-ink">Auto-use streak freeze</span>
+                    <span className="block text-[11px] text-ink-3">
                       Automatically consume a freeze if a day ends with 0 solved problems.
                     </span>
                   </div>
@@ -309,12 +309,12 @@ export default function SettingsModal({
                     type="checkbox"
                     checked={form.autoUseFreeze}
                     onChange={(e) => setForm((p) => ({ ...p, autoUseFreeze: e.target.checked }))}
-                    className="h-4 w-4 rounded border-slate-600 bg-slate-800 text-sky-500"
+                    className="h-4 w-4 rounded border-line-2 bg-panel-hover text-sky-500"
                   />
                 </label>
 
                 <label className="block">
-                  <span className="mb-1 block text-xs text-slate-400">Weekly Goal (complete days/week, 1–7)</span>
+                  <span className="mb-1 block text-xs text-ink-3">Weekly Goal (complete days/week, 1–7)</span>
                   <input
                     type="number"
                     min={1}
@@ -326,12 +326,12 @@ export default function SettingsModal({
                         weeklyGoal: Math.max(1, Math.min(7, Number(e.target.value) || 5)),
                       }))
                     }
-                    className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white focus:border-sky-500 focus:outline-none"
+                    className="w-full rounded-lg border border-line-2 bg-panel-2 px-3 py-2 text-sm text-ink focus:border-sky-500 focus:outline-none"
                   />
                 </label>
 
                 <label className="block">
-                  <span className="mb-1 block text-xs text-slate-400">Auto-Revisit Slow Threshold (minutes)</span>
+                  <span className="mb-1 block text-xs text-ink-3">Auto-Revisit Slow Threshold (minutes)</span>
                   <input
                     type="number"
                     min={5}
@@ -343,18 +343,18 @@ export default function SettingsModal({
                         revisitSlowMinutes: Math.max(5, Math.min(600, Number(e.target.value) || 60)),
                       }))
                     }
-                    className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white focus:border-sky-500 focus:outline-none"
+                    className="w-full rounded-lg border border-line-2 bg-panel-2 px-3 py-2 text-sm text-ink focus:border-sky-500 focus:outline-none"
                   />
                 </label>
               </div>
             )}
 
             {section === 'notifications' && (
-              <div className="space-y-4 rounded-xl border border-slate-800 bg-[#0f172a] p-4">
-                <div className="flex items-center justify-between rounded-lg border border-slate-800 bg-slate-900/70 px-3 py-2.5">
+              <div className="space-y-4 rounded-xl border border-line bg-panel-2 p-4">
+                <div className="flex items-center justify-between rounded-lg border border-line bg-panel-2/70 px-3 py-2.5">
                   <div>
-                    <span className="block text-xs font-medium text-slate-200">Enable Browser Notifications</span>
-                    <span className="block text-[11px] text-slate-400">
+                    <span className="block text-xs font-medium text-ink">Enable Browser Notifications</span>
+                    <span className="block text-[11px] text-ink-3">
                       Permission status: <strong>{notifPerm}</strong> (active while app is open)
                     </span>
                   </div>
@@ -362,13 +362,13 @@ export default function SettingsModal({
                     type="checkbox"
                     checked={form.notificationPrefs.enabled}
                     onChange={(e) => handleToggleNotifications(e.target.checked)}
-                    className="h-4 w-4 rounded border-slate-600 bg-slate-800 text-sky-500"
+                    className="h-4 w-4 rounded border-line-2 bg-panel-hover text-sky-500"
                   />
                 </div>
 
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                   <label className="block">
-                    <span className="mb-1 block text-xs text-slate-400">Daily Reminder Time</span>
+                    <span className="mb-1 block text-xs text-ink-3">Daily Reminder Time</span>
                     <input
                       type="time"
                       value={form.notificationPrefs.reminderTime}
@@ -378,11 +378,11 @@ export default function SettingsModal({
                           notificationPrefs: { ...p.notificationPrefs, reminderTime: e.target.value },
                         }))
                       }
-                      className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white"
+                      className="w-full rounded-lg border border-line-2 bg-panel-2 px-3 py-2 text-xs text-ink"
                     />
                   </label>
                   <label className="block">
-                    <span className="mb-1 block text-xs text-slate-400">Quiet Hours Start</span>
+                    <span className="mb-1 block text-xs text-ink-3">Quiet Hours Start</span>
                     <input
                       type="time"
                       value={form.notificationPrefs.quietStart}
@@ -392,11 +392,11 @@ export default function SettingsModal({
                           notificationPrefs: { ...p.notificationPrefs, quietStart: e.target.value },
                         }))
                       }
-                      className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white"
+                      className="w-full rounded-lg border border-line-2 bg-panel-2 px-3 py-2 text-xs text-ink"
                     />
                   </label>
                   <label className="block">
-                    <span className="mb-1 block text-xs text-slate-400">Quiet Hours End</span>
+                    <span className="mb-1 block text-xs text-ink-3">Quiet Hours End</span>
                     <input
                       type="time"
                       value={form.notificationPrefs.quietEnd}
@@ -406,7 +406,7 @@ export default function SettingsModal({
                           notificationPrefs: { ...p.notificationPrefs, quietEnd: e.target.value },
                         }))
                       }
-                      className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white"
+                      className="w-full rounded-lg border border-line-2 bg-panel-2 px-3 py-2 text-xs text-ink"
                     />
                   </label>
                 </div>
@@ -416,7 +416,7 @@ export default function SettingsModal({
                   { key: 'freezeUsedAlert', label: 'Notify when a streak freeze is auto-used' },
                   { key: 'contestReminder', label: 'Contest reminders (1h before starred contests)' },
                 ].map((item) => (
-                  <label key={item.key} className="flex cursor-pointer items-center justify-between text-xs text-slate-300">
+                  <label key={item.key} className="flex cursor-pointer items-center justify-between text-xs text-ink-2">
                     <span>{item.label}</span>
                     <input
                       type="checkbox"
@@ -427,7 +427,7 @@ export default function SettingsModal({
                           notificationPrefs: { ...p.notificationPrefs, [item.key]: e.target.checked },
                         }))
                       }
-                      className="h-4 w-4 rounded border-slate-600 bg-slate-800 text-sky-500"
+                      className="h-4 w-4 rounded border-line-2 bg-panel-hover text-sky-500"
                     />
                   </label>
                 ))}
@@ -435,8 +435,8 @@ export default function SettingsModal({
             )}
 
             {section === 'appearance' && (
-              <div className="space-y-3 rounded-xl border border-slate-800 bg-[#0f172a] p-4">
-                <p className="text-xs font-semibold text-slate-200">Theme</p>
+              <div className="space-y-3 rounded-xl border border-line bg-panel-2 p-4">
+                <p className="text-xs font-semibold text-ink">Theme</p>
                 <div className="grid grid-cols-2 gap-3">
                   <button
                     type="button"
@@ -444,7 +444,7 @@ export default function SettingsModal({
                     className={`flex items-center justify-center gap-2 rounded-xl border p-3 text-xs font-semibold transition ${
                       theme === 'dark'
                         ? 'border-sky-400 bg-sky-500/20 text-sky-200'
-                        : 'border-slate-700 bg-slate-900 text-slate-300'
+                        : 'border-line-2 bg-panel-2 text-ink-2'
                     }`}
                   >
                     <Moon className="h-4 w-4" /> Dark Mode
@@ -455,7 +455,7 @@ export default function SettingsModal({
                     className={`flex items-center justify-center gap-2 rounded-xl border p-3 text-xs font-semibold transition ${
                       theme === 'light'
                         ? 'border-sky-400 bg-sky-500/20 text-sky-600'
-                        : 'border-slate-700 bg-slate-900 text-slate-300'
+                        : 'border-line-2 bg-panel-2 text-ink-2'
                     }`}
                   >
                     <Sun className="h-4 w-4" /> Light Mode
@@ -465,11 +465,11 @@ export default function SettingsModal({
             )}
 
             {section === 'profile' && (
-              <div className="space-y-3 rounded-xl border border-slate-800 bg-[#0f172a] p-4 text-xs">
+              <div className="space-y-3 rounded-xl border border-line bg-panel-2 p-4 text-xs">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="font-semibold text-white">{user?.handle}</p>
-                    <p className="text-slate-400">
+                    <p className="font-semibold text-ink">{user?.handle}</p>
+                    <p className="text-ink-3">
                       Rating: {user?.rating ?? 'Unrated'} · Max: {user?.maxRating ?? '—'}
                     </p>
                   </div>
@@ -477,7 +477,7 @@ export default function SettingsModal({
                     <button
                       type="button"
                       onClick={onSwitchHandle}
-                      className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 font-medium text-slate-200 hover:border-sky-500"
+                      className="rounded-lg border border-line-2 bg-panel-2 px-3 py-1.5 font-medium text-ink hover:border-sky-500"
                     >
                       Switch Handle
                     </button>
@@ -488,23 +488,23 @@ export default function SettingsModal({
 
             {section === 'data' && (
               <div className="space-y-4">
-                <div className="space-y-3 rounded-xl border border-slate-800 bg-[#0f172a] p-4 text-xs">
-                  <p className="font-semibold text-slate-200">Backup & Restore</p>
+                <div className="space-y-3 rounded-xl border border-line bg-panel-2 p-4 text-xs">
+                  <p className="font-semibold text-ink">Backup & Restore</p>
                   <div className="flex flex-wrap gap-2">
                     <a
                       href={api.getJsonExportUrl()}
                       download
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 font-medium text-slate-200 hover:border-sky-500"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-line-2 bg-panel-2 px-3 py-2 font-medium text-ink hover:border-sky-500"
                     >
                       <Download className="h-3.5 w-3.5 text-sky-400" /> Export JSON Backup
                     </a>
-                    <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 font-medium text-slate-200 hover:border-emerald-500">
+                    <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-line-2 bg-panel-2 px-3 py-2 font-medium text-ink hover:border-emerald-500">
                       <Upload className="h-3.5 w-3.5 text-emerald-400" /> Import JSON Backup
                       <input type="file" accept="application/json" onChange={handleImportFile} className="hidden" />
                     </label>
                   </div>
 
-                  <div className="border-t border-slate-800 pt-3">
+                  <div className="border-t border-line pt-3">
                     <p className="mb-2 flex items-center gap-1.5 font-semibold text-rose-300">
                       <AlertTriangle className="h-3.5 w-3.5" /> Danger Zone
                     </p>
@@ -525,7 +525,7 @@ export default function SettingsModal({
                         <button
                           type="button"
                           onClick={() => setResetStep(0)}
-                          className="text-slate-400 hover:text-white"
+                          className="text-ink-3 hover:text-ink"
                         >
                           Cancel
                         </button>
@@ -535,23 +535,23 @@ export default function SettingsModal({
                 </div>
 
                 {/* Rating Range History */}
-                <div className="rounded-xl border border-slate-800 bg-[#0f172a] p-4 text-xs">
-                  <p className="mb-2 flex items-center gap-1.5 font-semibold text-slate-200">
+                <div className="rounded-xl border border-line bg-panel-2 p-4 text-xs">
+                  <p className="mb-2 flex items-center gap-1.5 font-semibold text-ink">
                     <History className="h-3.5 w-3.5 text-sky-400" /> Rating Range History
                   </p>
                   {rangeHistory.length === 0 ? (
-                    <p className="text-slate-500">No range changes recorded yet.</p>
+                    <p className="text-ink-4">No range changes recorded yet.</p>
                   ) : (
                     <div className="max-h-40 space-y-1.5 overflow-y-auto">
                       {rangeHistory.map((h) => (
                         <div
                           key={h.id}
-                          className="flex items-center justify-between rounded border border-slate-800 bg-slate-900/60 px-2.5 py-1.5"
+                          className="flex items-center justify-between rounded border border-line bg-panel-2/60 px-2.5 py-1.5"
                         >
-                          <span className="font-mono text-slate-200">
+                          <span className="font-mono text-ink">
                             {h.minRating}–{h.maxRating} ({h.mode})
                           </span>
-                          <span className="text-slate-400">
+                          <span className="text-ink-3">
                             {h.reason} · {new Date(h.createdAt.replace(' ', 'T') + 'Z').toLocaleDateString()}
                           </span>
                         </div>
@@ -574,18 +574,18 @@ export default function SettingsModal({
               </div>
             )}
 
-            <div className="flex items-center justify-end gap-3 border-t border-slate-800 pt-3">
+            <div className="flex items-center justify-end gap-3 border-t border-line pt-3">
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-lg border border-slate-700 bg-slate-900 px-4 py-2 text-xs font-medium text-slate-300 hover:text-white"
+                className="rounded-lg border border-line-2 bg-panel-2 px-4 py-2 text-xs font-medium text-ink-2 hover:text-ink"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={saving}
-                className="inline-flex items-center gap-2 rounded-lg bg-sky-500 px-4 py-2 text-xs font-semibold text-slate-950 hover:bg-sky-400 disabled:opacity-50"
+                className="inline-flex items-center gap-2 rounded-lg bg-sky-500 px-4 py-2 text-xs font-semibold text-white hover:bg-sky-400 disabled:opacity-50"
               >
                 {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
                 Save Settings

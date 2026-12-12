@@ -30,7 +30,7 @@ export default function App() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#0b1120] text-slate-300">
+      <div className="flex min-h-screen items-center justify-center text-ink-2">
         <div className="flex items-center gap-3 text-sm">
           <Loader2 className="h-5 w-5 animate-spin text-sky-400" />
           Loading CF Daily...
@@ -41,7 +41,7 @@ export default function App() {
 
   if (error) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#0b1120] p-4">
+      <div className="flex min-h-screen items-center justify-center p-4">
         <div className="max-w-md rounded-2xl border border-rose-500/40 bg-rose-500/10 p-6 text-center">
           <p className="text-sm font-semibold text-rose-200">Unable to connect to CF Daily server</p>
           <p className="mt-1 text-xs text-rose-300/80">{error}</p>

@@ -31,11 +31,11 @@ export default function UpcomingContestsCard({ contests, loading, error }) {
 
   if (loading) {
     return (
-      <section className="rounded-2xl border border-slate-800 bg-[#111a2e] p-5">
-        <div className="h-4 w-44 animate-pulse rounded bg-slate-800" />
+      <section className="rounded-2xl border border-line bg-panel p-5">
+        <div className="h-4 w-44 animate-pulse rounded bg-panel-hover" />
         <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-          <div className="h-16 animate-pulse rounded-xl bg-slate-900/60" />
-          <div className="h-16 animate-pulse rounded-xl bg-slate-900/60" />
+          <div className="h-16 animate-pulse rounded-xl bg-panel-2/60" />
+          <div className="h-16 animate-pulse rounded-xl bg-panel-2/60" />
         </div>
       </section>
     );
@@ -46,13 +46,13 @@ export default function UpcomingContestsCard({ contests, loading, error }) {
   }
 
   return (
-    <section className="rounded-2xl border border-slate-800 bg-[#111a2e] p-5">
+    <section className="rounded-2xl border border-line bg-panel p-5">
       <div className="mb-3 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <Calendar className="h-4 w-4 text-sky-400" />
-          <h2 className="text-sm font-semibold text-white">Upcoming Codeforces Contests</h2>
+          <h2 className="text-sm font-semibold text-ink">Upcoming Codeforces Contests</h2>
         </div>
-        <span className="text-[11px] text-slate-400">Bell = 1h reminder</span>
+        <span className="text-[11px] text-ink-3">Bell = 1h reminder</span>
       </div>
 
       <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
@@ -68,19 +68,19 @@ export default function UpcomingContestsCard({ contests, loading, error }) {
           return (
             <div
               key={c.id}
-              className="flex items-center justify-between gap-3 rounded-xl border border-slate-800 bg-[#0f172a] px-3.5 py-2.5 text-xs"
+              className="flex items-center justify-between gap-3 rounded-xl border border-line bg-panel-2 px-3.5 py-2.5 text-xs"
             >
               <div className="min-w-0">
                 <a
                   href={c.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1 font-semibold text-slate-100 hover:text-sky-400"
+                  className="inline-flex items-center gap-1 font-semibold text-ink hover:text-sky-400"
                 >
                   <span className="truncate">{c.name}</span>
-                  <ExternalLink className="h-3 w-3 shrink-0 text-slate-500" />
+                  <ExternalLink className="h-3 w-3 shrink-0 text-ink-4" />
                 </a>
-                <p className="mt-0.5 text-[11px] text-slate-400">
+                <p className="mt-0.5 text-[11px] text-ink-3">
                   {localStart} · {formatDuration(c.durationSeconds)} ·{' '}
                   <strong className="text-sky-300">{formatStartsIn(c.startTimeSeconds)}</strong>
                 </p>
@@ -92,7 +92,7 @@ export default function UpcomingContestsCard({ contests, loading, error }) {
                 className={`shrink-0 rounded-lg border p-1.5 transition ${
                   isStarred
                     ? 'border-amber-500/40 bg-amber-500/15 text-amber-300'
-                    : 'border-slate-700 bg-slate-900 text-slate-400 hover:text-white'
+                    : 'border-line-2 bg-panel-2 text-ink-3 hover:text-ink'
                 }`}
               >
                 {isStarred ? <BellRing className="h-3.5 w-3.5" /> : <Bell className="h-3.5 w-3.5" />}

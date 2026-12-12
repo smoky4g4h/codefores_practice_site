@@ -60,15 +60,15 @@ export default function AchievementsModal({ onClose }) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
-      <div className="max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-2xl border border-slate-700 bg-[#111a2e] shadow-2xl">
-        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-slate-800 bg-[#111a2e]/95 px-5 py-4 backdrop-blur">
+      <div className="max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-2xl border border-line-2 bg-panel shadow-2xl">
+        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-line bg-panel/95 px-5 py-4 backdrop-blur">
           <div className="flex items-center gap-2.5">
             <Trophy className="h-5 w-5 text-amber-400" />
             <div>
-              <h2 className="text-base font-semibold text-white">Achievements</h2>
+              <h2 className="text-base font-semibold text-ink">Achievements</h2>
               {data && (
-                <p className="text-xs text-slate-400">
-                  Unlocked <strong className="text-white">{data.unlockedCount}</strong> of{' '}
+                <p className="text-xs text-ink-3">
+                  Unlocked <strong className="text-ink">{data.unlockedCount}</strong> of{' '}
                   {data.totalCount} badges
                 </p>
               )}
@@ -77,7 +77,7 @@ export default function AchievementsModal({ onClose }) {
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white"
+            className="rounded-lg p-1.5 text-ink-3 hover:bg-panel-hover hover:text-ink"
           >
             <X className="h-5 w-5" />
           </button>
@@ -85,7 +85,7 @@ export default function AchievementsModal({ onClose }) {
 
         <div className="p-5">
           {loading ? (
-            <div className="flex items-center justify-center py-12 text-xs text-slate-400">
+            <div className="flex items-center justify-center py-12 text-xs text-ink-3">
               <Loader2 className="mr-2 h-4 w-4 animate-spin text-sky-400" />
               Loading achievements...
             </div>
@@ -110,7 +110,7 @@ export default function AchievementsModal({ onClose }) {
                     className={`flex flex-col justify-between rounded-xl border p-4 transition ${
                       ach.unlocked
                         ? 'border-amber-500/40 bg-amber-500/10'
-                        : 'border-slate-800 bg-[#0f172a]/80 opacity-75'
+                        : 'border-line bg-panel-2/80 opacity-75'
                     }`}
                   >
                     <div>
@@ -120,13 +120,13 @@ export default function AchievementsModal({ onClose }) {
                             className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border ${
                               ach.unlocked
                                 ? 'border-amber-400/40 bg-amber-500/20 text-amber-300'
-                                : 'border-slate-700 bg-slate-900 text-slate-500'
+                                : 'border-line-2 bg-panel-2 text-ink-4'
                             }`}
                           >
                             <Icon className="h-4 w-4" />
                           </div>
                           <div>
-                            <h3 className="text-xs font-bold text-white">{ach.name}</h3>
+                            <h3 className="text-xs font-bold text-ink">{ach.name}</h3>
                             <div className="mt-0.5 flex items-center gap-2 text-[10px]">
                               <span className="text-amber-300">+{ach.xpReward} XP</span>
                               <span className="inline-flex items-center gap-0.5 text-cyan-300">
@@ -137,19 +137,19 @@ export default function AchievementsModal({ onClose }) {
                         </div>
                       </div>
 
-                      <p className="mt-2.5 text-[11px] text-slate-300">{ach.description}</p>
+                      <p className="mt-2.5 text-[11px] text-ink-2">{ach.description}</p>
                     </div>
 
                     <div className="mt-3 space-y-1.5">
                       {ach.target && (
                         <div>
-                          <div className="mb-1 flex justify-between text-[10px] text-slate-400">
+                          <div className="mb-1 flex justify-between text-[10px] text-ink-3">
                             <span>Progress</span>
                             <span>
                               {ach.progress}/{ach.target}
                             </span>
                           </div>
-                          <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
+                          <div className="h-1.5 w-full overflow-hidden rounded-full bg-panel-hover">
                             <div
                               className={`h-full rounded-full ${
                                 ach.unlocked ? 'bg-amber-400' : 'bg-sky-500'

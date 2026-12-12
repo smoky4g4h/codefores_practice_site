@@ -26,7 +26,7 @@ export default function TagPicker({ label, availableTags, selectedTags, onChange
 
   return (
     <div className="space-y-2">
-      <label className="block text-xs font-medium text-slate-300">{label}</label>
+      <label className="block text-xs font-medium text-ink-2">{label}</label>
       {selectedTags.length > 0 && (
         <div className="flex flex-wrap gap-1.5">
           {selectedTags.map((tag) => (
@@ -52,16 +52,16 @@ export default function TagPicker({ label, availableTags, selectedTags, onChange
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         placeholder="Search tags (e.g. dp, greedy, graphs)..."
-        className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-slate-100 placeholder:text-slate-500 focus:border-sky-500 focus:outline-none"
+        className="w-full rounded-lg border border-line-2 bg-panel-2 px-3 py-1.5 text-xs text-ink placeholder:text-ink-4 focus:border-sky-500 focus:outline-none"
       />
       {query.trim() && filtered.length > 0 && (
-        <div className="flex flex-wrap gap-1.5 rounded-lg border border-slate-800 bg-slate-950/80 p-2">
+        <div className="flex flex-wrap gap-1.5 rounded-lg border border-line bg-bg/80 p-2">
           {filtered.map((t) => (
             <button
               key={t.tag}
               type="button"
               onClick={() => addTag(t.tag)}
-              className="rounded border border-slate-700 bg-slate-900 px-2 py-0.5 text-[11px] text-slate-300 hover:border-sky-500 hover:text-white"
+              className="rounded border border-line-2 bg-panel-2 px-2 py-0.5 text-[11px] text-ink-2 hover:border-sky-500 hover:text-ink"
             >
               + {t.tag}
             </button>
