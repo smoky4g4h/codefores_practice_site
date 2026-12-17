@@ -77,8 +77,8 @@ cp .env.example .env
 |---|---|---|
 | `PORT` | `3001` | Backend Express port |
 | `NODE_ENV` | `development` | Set to `production` to serve `client/dist` from Express |
-| `DB_PATH` | `./server/data/cf_daily.sqlite` | SQLite database file path |
-| `BACKUP_DIR` | `./server/backups` | Daily SQLite backup directory (last 7 kept) |
+| `DB_PATH` | `./server/data/cf_daily.sqlite` (repo-root-relative) | SQLite database file path. Relative paths resolve against the **repo root**, so every launch style (repo root, `npm --prefix server`, Render) uses the same file — no more accidental second, empty database |
+| `BACKUP_DIR` | `./server/backups` | Daily SQLite backup directory (last 7 kept), also repo-root-relative |
 | `CF_API_BASE` | `https://codeforces.com/api` | Official Codeforces API base URL |
 | `CF_MIN_INTERVAL_MS` | `2100` | Minimum delay between Codeforces API requests |
 | `CORS_ORIGIN` | `http://localhost:5173` | Allowed frontend origin(s) |
@@ -133,8 +133,8 @@ Covers daily generation & persistence, sync & streak/timezone boundaries, XP/gem
 
 - **Option A — Single Server (Render / Railway)**:
   1. Build command: `npm install && npm install --prefix server && npm install --prefix client && npm run build`
-  2. Start command: `NODE_ENV=production node server/src/index.js`
-  3. **Important**: SQLite stores data on disk (`DB_PATH`). Attach a **persistent disk/volume** on Render/Railway so data is not lost on redeploy, or swap `db.js` for a hosted database (e.g., Turso/LibSQL or Postgres).
+  2. Start command: `NODE_ENV=production node server/src/index.js` (run from the repo root)
+  3. **Important**: SQLite stores data on disk (`DB_PATH`, repo-root-relative by default). On **Render's free plan** the container filesystem survives restarts and sleeps, but is **wiped on every redeploy** — keep using the JSON backup (`Settings → Data → Export`) as an off-machine copy, or move to a paid service and attach a **persistent disk** (~$0.25/GB/month, free services can't have one), then point `DB_PATH`/`BACKUP_DIR` at the mount. On **Railway**, attach a **Volume** and do the same.
 - **Option B — Split Hosting (Vercel/Netlify for `client/` + Render/Railway for `server/`)**:
   - Set `CORS_ORIGIN` on the backend to your Vercel/Netlify URL and proxy `/api` requests to the backend.
 

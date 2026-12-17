@@ -1,9 +1,10 @@
-import fs from 'node:fs';
-import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
+import { migrateLegacyDatabase, pickUsableDbPath } from './paths.js';
 
-const dbPath = process.env.DB_PATH || path.resolve(process.cwd(), 'data/cf_daily.sqlite');
-fs.mkdirSync(path.dirname(dbPath), { recursive: true });
+// Pick a writable location (repo-root-anchored), then pull in any database a
+// pre-fix launch left behind in a stray location.
+const dbPath = pickUsableDbPath();
+migrateLegacyDatabase(dbPath);
 
 const db = new DatabaseSync(dbPath);
 db.exec('PRAGMA journal_mode = WAL;');

@@ -2,6 +2,8 @@ node_modules/
 dist/
 .env
 server/data/
+data/
+backups/
 *.sqlite
 *.sqlite-wal
 *.sqlite-shm

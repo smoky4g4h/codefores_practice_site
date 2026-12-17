@@ -4,7 +4,7 @@ services:
     runtime: node
     plan: free
     buildCommand: npm run render-build
-    startCommand: npm start
+    startCommand: node server/src/index.js
     envVars:
       - key: NODE_VERSION
         value: 22.14.0
@@ -16,8 +16,15 @@ services:
         value: ./server/data/cf_daily.sqlite
       - key: BACKUP_DIR
         value: ./server/backups
-    # Uncomment below when using a paid Render plan with a Persistent Disk:
+    # NOTE (free plan): the container filesystem survives restarts and sleeps but
+    # is wiped on every REDEPLOY. Free services cannot attach persistent disks
+    # (disks are a paid add-on, ~$0.25/GB/month, on paid services).
+    # To make the database survive redeploys, move the service to a paid plan,
+    # attach a disk, and point the two env vars above at /var/data:
+    #
     # disk:
     #   name: cf-daily-data
     #   mountPath: /var/data
     #   sizeGB: 1
+    # DB_PATH: /var/data/cf_daily.sqlite
+    # BACKUP_DIR: /var/data/backups

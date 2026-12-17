@@ -1,10 +1,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import db from './db.js';
+import { resolveBackupDir, resolveDbPath } from './paths.js';
 
 export function runDatabaseBackup({
-  dbPath = process.env.DB_PATH || path.resolve(process.cwd(), 'data/cf_daily.sqlite'),
-  backupDir = process.env.BACKUP_DIR || path.resolve(process.cwd(), 'backups'),
+  dbPath = resolveDbPath(),
+  backupDir = resolveBackupDir(),
   keepCount = 7,
   now = new Date(),
 } = {}) {
